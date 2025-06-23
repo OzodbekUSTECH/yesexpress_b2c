@@ -1,0 +1,122 @@
+export interface Address {
+	id: number;
+	street: string;
+	city: string;
+	postalCode: string;
+	country: string;
+}
+
+export interface FAQ {
+	question: string;
+	answer: string;
+}
+
+export interface Notification {
+	id: number;
+	title: string;
+	message: string;
+	isRead: boolean;
+}
+
+export interface Order {
+	id: string;
+	status: "Ожидается" | "В пути" | "Доставлен";
+	address: string;
+	createdAt: Date;
+	total: number;
+}
+
+export interface PaymentMethod {
+	id: number;
+	cardNumber: string;
+	expiryDate: string;
+	cardHolder: string;
+}
+
+export interface ProfileData {
+	name: string,
+	email: string,
+	phone: string,
+	avatar: string,
+}
+
+export interface verificationCode {
+	phone_number: string,
+}
+
+export interface userVerification {
+	phone_number: string,
+	code: string,
+}
+
+export type optionItemType = {
+	id: number,
+	title_ru: string,
+	title_uz: string,
+	title_en: string,
+	adding_price: number,
+	is_default: boolean
+}
+
+export type optionsType = {
+	id: number,
+	title_ru: string,
+	title_uz: string,
+	title_en: string,
+	is_required: boolean,
+	items: optionItemType[]
+}
+
+export type productType = {
+	id: number,
+	url: string,
+	name_ru: string,
+	name_uz: string,
+	name_en: string,
+	image:string,
+	price: number,
+	old_price: number | null,
+	price_display: number,
+	options: optionsType[]
+	status: string,
+	institution: number,
+}
+
+export type categoryType = {
+	id: number,
+	name_ru: string,
+	name_uz: string,
+	name_en: string,
+	product_set: productType[],
+	is_active: boolean
+}
+
+
+
+export type institutionType = {
+	id: number | null,
+	name: string | null,
+	image: string | null,
+	rating: number,
+	category_set: categoryType[]
+}
+
+export type products = {
+	id: number;
+	institutionID: number;
+	name: string;
+	price: number;
+	img: string;
+}
+
+export type cookieToken = {
+	token: string | null;
+	auth: boolean | null;
+}
+
+export type userType = {
+	first_name: string | null;
+	last_name: string | null;
+	phone_number: string | null;
+	token: string | null;
+}

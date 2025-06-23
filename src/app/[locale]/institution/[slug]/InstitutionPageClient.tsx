@@ -1,0 +1,104 @@
+'use client';
+
+import { ArrowLeft, Info, Star, Truck } from "lucide-react";
+import { useRef } from "react";
+import Link from "next/link";
+import RestaurantBadge from "@/src/components/restaurant/RestaurantBadge";
+import RestaurantCart from "@/src/components/restaurant/desktop/RestaurantCart";
+import { institutionType, categoryType, productType } from "@/src/types";
+import Image from "next/image";
+
+interface Props {
+	institution: institutionType;
+	categories: categoryType[];
+	productsByCategory: Record<string, categoryType[]>;
+}
+
+export default function InstitutionPageClient({
+	  institution,
+	  categories,
+	  productsByCategory
+  }: Props) {
+	const sidebarRef = useRef<HTMLDivElement | null>(null);
+	const sectionRefs = useRef<Record<string, HTMLElement | null>>({});
+
+	const scrollToCategory = (id: string) => {
+		const el = sectionRefs.current[id];
+		if (el) {
+			el.scrollIntoView({ behavior: "smooth", block: "start" });
+		}
+	};
+
+	return (
+		<div className="bg-gray-100 h-full">
+			<div className="lg:container mx-auto lg:pt-30 px-5 pt-8 flex gap-20">
+				<aside className="w-55 relative" ref={sidebarRef}>
+					<div className="fixed w-55">
+						<Link className="restaurant-back-button" href={"/"}>
+							<ArrowLeft size={20} className="cursor-pointer rounded-full" />
+							<span className="font-medium">All restaurants</span>
+						</Link>
+
+						<nav className="mt-8">
+							<h3 className="font-medium text-2xl">Menu</h3>
+							<ul className="list-none mt-2 space-y-2 select-none">
+								{institution.category_set.map(({ id, name_ru }) => (
+									<li
+										key={id}
+										onClick={() => scrollToCategory(id)}
+										className="restaurant-sidebar-link"
+									>
+										{name_ru}
+									</li>
+								))}
+							</ul>
+						</nav>
+					</div>
+				</aside>
+
+				<div className="grow pb-10">
+					{/* Header Image */}
+					<div className="relative group lg:h-[380px] h-[300px] w-full rounded-3xl overflow-hidden">
+						<Image
+							style={{objectFit: "cover"}}
+							priority
+							fill
+							src={institution.image}
+							alt="restaurant-bg"
+						/>
+						<div className="absolute inset-0 bg-gradient-to-r from-black/30 to-transparent"></div>
+						<div className="absolute top-[50%] max-mobile-l:top-[70%] lg:left-10 left-4">
+							<h2 className="text-6xl font-bold text-white">{institution.name}</h2>
+							<div className="mt-6 items-center gap-2 mobile-l:flex hidden">
+								<RestaurantBadge icon={Truck} iconSize={25} title="15-25" subtitle="min" />
+								<RestaurantBadge icon={Star} iconSize={25} title={String(institution.rating)} />
+								<div className="flex items-center gap-2 bg-gray-200 opacity-90 px-5 py-2 rounded-2xl">
+									<Info size={40} />
+								</div>
+							</div>
+						</div>
+					</div>
+
+					{/* Menu Sections */}
+					{categories.map(({ id, name_ru }) => (
+						<div
+							key={id}
+							data-id={id}
+							ref={(el) => {
+								sectionRefs.current[id] = el;
+							}}
+							className="mt-5 space-y-5 mb-10 scroll-mt-32"
+						>
+							<h2 className="text-4xl font-bold">{name_ru}</h2>
+							<div className="mt-4 grid grid-cols-1 mobile-l:grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-y-[16px] gap-x-[16px]">
+								{productsByCategory && productsByCategory[id].product_set.map((prod: productType) => (
+									<RestaurantCart product={prod} key={prod.id} />
+								))}
+							</div>
+						</div>
+					))}
+				</div>
+			</div>
+		</div>
+	);
+}
