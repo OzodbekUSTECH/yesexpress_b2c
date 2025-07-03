@@ -1,4 +1,3 @@
-// src/store/cartSlice.ts
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
 type CartItem = {
@@ -7,6 +6,7 @@ type CartItem = {
 	image: string;
 	price: number;
 	quantity: number;
+	options: number[];
 };
 
 interface CartState {
@@ -19,18 +19,34 @@ const cartSlice = createSlice({
 	name: 'cart',
 	initialState,
 	reducers: {
-		incrementQuantity: (state, action: PayloadAction<Omit<CartItem, 'quantity'>>) => {
-			const item = state.items.find((i) => i.id === action.payload.id);
+		incrementQuantity: (state, action: PayloadAction<CartItem>) => {
+			const item = state.items.find(
+				(i) => i.id === action.payload.id &&
+					JSON.stringify(i.options) === JSON.stringify(action.payload.options || [])
+			);
 			if (item) {
 				item.quantity += 1;
 			} else {
-				state.items.push({ ...action.payload, quantity: 1 });
+				state.items.push({
+					...action.payload,
+					quantity: 1,
+					options: action.payload.options || [],
+				});
 			}
 		},
-		decrementQuantity: (state, action: PayloadAction<number>) => {
-			const item = state.items.find((i) => i.id === action.payload);
-			if (item && item.quantity > 1) item.quantity -= 1;
-			else state.items = state.items.filter((i) => i.id !== action.payload);
+		decrementQuantity: (state, action: PayloadAction<{ id: number; options: number[] }>) => {
+			const itemIndex = state.items.findIndex(
+				(i) => i.id === action.payload.id &&
+					JSON.stringify(i.options) === JSON.stringify(action.payload.options || [])
+			);
+
+			if (itemIndex > -1) {
+				if (state.items[itemIndex].quantity > 1) {
+					state.items[itemIndex].quantity -= 1;
+				} else {
+					state.items.splice(itemIndex, 1);
+				}
+			}
 		},
 		clearCart: (state) => {
 			state.items = [];

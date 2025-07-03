@@ -5,10 +5,11 @@ import { routing } from '@/src/i18n/routing';
 import '../globals.css';
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
-import { getMessages } from 'next-intl/server';
+import { getLocale, getMessages } from 'next-intl/server';
 import Providers from './providers';
 import Header from "@/src/components/header/desktop/Header";
 import { Toaster } from "react-hot-toast";
+import RouteLoader from "@/src/components/app/RouteLoader";
 
 const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] });
 const geistMono = Geist_Mono({ variable: '--font-geist-mono', subsets: ['latin'] });
@@ -18,24 +19,30 @@ export const metadata: Metadata = {
 	description: 'Закажите еду быстро и вкусно!',
 };
 
-export default async function RootLayout(props: {
+type Props = {
 	children: React.ReactNode;
 	params: { locale: string };
-}) {
-	const { children, params } = props;
-	const locale = params.locale;
+};
+
+export function generateStaticParams() {
+	return routing.locales.map((locale) => ({ locale }));
+}
+
+export default async function RootLayout({ children }: Props) {
+	const locale = await getLocale(); // ✅ Resolved automatically
 
 	if (!hasLocale(routing.locales, locale)) {
 		notFound();
 	}
 
-	const messages = await getMessages();
+	const messages = await getMessages({ locale });
 
 	return (
 		<html lang={locale}>
 		<body className={`${geistSans.variable} ${geistMono.variable}`}>
 		<Providers locale={locale} messages={messages}>
 			<Toaster />
+			<RouteLoader />
 			<Header />
 			{children}
 		</Providers>

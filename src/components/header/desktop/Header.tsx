@@ -10,11 +10,13 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import {useGetUserInfoQuery} from "@/src/lib/store/slices/UserSlice";
+import {useSelector} from "react-redux";
+import {RootState} from "@reduxjs/toolkit/query";
 
 const Header = () => {
 	const [isScrolled, setIsScrolled] = useState(false);
 	const {data: user} = useGetUserInfoQuery()
-
+	const cart = useSelector((state: RootState) => state.cart);
 
 	useEffect(() => {
 		const handleScroll = () => {
@@ -24,6 +26,8 @@ const Header = () => {
 		window.addEventListener("scroll", handleScroll);
 		return () => window.removeEventListener("scroll", handleScroll);
 	}, []);
+
+	console.log(cart)
 
 	return (
 		<header
@@ -49,7 +53,7 @@ const Header = () => {
 
 			<div className="flex items-center 2xl:gap-8 gap-5 flex-none">
 				<LanguageDropdown />
-				<BusketDropdown />
+				{cart.items.length > 0 && (<BusketDropdown />)}
 				<ProfileDropdown user={user} />
 			</div>
 		</header>

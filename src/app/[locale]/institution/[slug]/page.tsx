@@ -13,6 +13,7 @@ export default async function InstitutionPagePage({
 	});
 	const institution: institutionType = await res.json();
 
+
 	const productsByCategory: Record<string, categoryType[]> = {};
 	for (const category of institution.category_set) {
 		// Fetch products per category if API provides
@@ -20,11 +21,9 @@ export default async function InstitutionPagePage({
 			`${process.env.WEB_APP_URL}/product-categories/${category.id}/`,
 			{ cache: "no-store" }
 		);
-		const products = await productRes.json();
-		productsByCategory[category.id] = products;
+		productsByCategory[category.id] = await productRes.json();
 	}
 
-	console.log(institution)
 
 	return (
 		<InstitutionPageClient

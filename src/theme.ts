@@ -4,10 +4,7 @@ import { createTheme } from '@mui/material/styles';
 const theme = createTheme({
 	palette:{
 		primary:{
-			main:'#359136'
-		},
-		text: {
-			primary: 'rgb(26, 51, 83)', // your custom primary text color
+			main:'#19AF51'
 		},
 	},
 	components: {
@@ -45,7 +42,7 @@ const theme = createTheme({
 		},
 		MuiButton:{
 			defaultProps: {
-				disableElevation:true
+				disableElevation:true,
 			},
 		},
 		MuiMenuItem: {
@@ -65,7 +62,6 @@ const theme = createTheme({
 				root: {
 					borderRadius:'10px',
 					boxShadow:'none',
-					backgroundColor: 'rgb(255, 255, 255)',
 					border: '1px solid rgb(230, 235, 241)',
 				}
 			}
@@ -75,7 +71,6 @@ const theme = createTheme({
 				root: {
 					borderRadius:'10px',
 					boxShadow:'none',
-					backgroundColor: 'rgb(255, 255, 255)',
 					border: '1px solid rgb(230, 235, 241)',
 				}
 			}
