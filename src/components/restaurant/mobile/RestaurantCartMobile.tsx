@@ -10,6 +10,7 @@ import foodImg from "@/src/assets/images/food-2.jpeg";
 import { Minus, Plus } from "lucide-react";
 import { ExpandableText } from "@/src/components/ui/expandable-text";
 import {products} from "@/src/types";
+import Image from "next/image";
 
 interface Props {
   product: products;
@@ -21,7 +22,7 @@ const RestaurantCartMobile = ({product}: Props) => {
       <Drawer>
         <DrawerTrigger>
           <div className="flex flex-col items-center">
-            <img src={foodImg} alt="food-img" />
+            <Image src={foodImg} alt="food-img" width={250} height={250} />
             <div className="space-y-1 mt-2 w-full *:text-left">
               <h4 className="text-3xl font-medium ">55 000 sum</h4>
               <span className="block">{product.name}</span>
@@ -33,8 +34,8 @@ const RestaurantCartMobile = ({product}: Props) => {
           <div className="flex flex-col gap-6 p-4 overflow-y-scroll">
             <DrawerHeader className="p-0">
               <div className="w-[40%] shrink-0">
-                <img
-                  className="w-full h-full"
+                <Image
+                  fill
                   src={product.img}
                   alt="product-cart-img"
                 />
@@ -47,7 +48,7 @@ const RestaurantCartMobile = ({product}: Props) => {
             <div className="space-y-4">
               <ExpandableText>
                 Lorem Ipsum is simply dummy text of the printing and typesetting
-                industry. Lorem Ipsum has been the industry's standard dummy
+                industry. Lorem Ipsum has been the industrys standard dummy
                 text ever since the 1500s, when an unknown printer took a galley
                 of type and scrambled it to make a type specimen book.
               </ExpandableText>

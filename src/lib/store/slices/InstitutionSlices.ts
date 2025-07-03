@@ -1,5 +1,5 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-import {institutionCategory, institutionType} from "@/src/types";
+import {institutionCategory} from "@/src/types";
 import {getTokenFromLocalStorage} from "@/src/helpers/getTokenFromLocalStorage";
 
 export const InstitutionsApi = createApi({

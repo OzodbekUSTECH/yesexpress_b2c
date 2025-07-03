@@ -18,7 +18,6 @@ import {
 import { useForm } from 'react-hook-form';
 import { useRouter } from 'next/navigation';
 import { useAddUserAddressMutation } from '@/src/lib/store/slices/UserSlice';
-import { addressType } from '@/src/types';
 
 type FormData = {
 	name: string;
@@ -87,7 +86,7 @@ export default function MapPage() {
 		setOpen(true);
 	};
 
-	const onSubmit = (data: addressType) => {
+	const onSubmit = (data: any) => {
 		addAddress(data);
 		setOpen(false);
 		reset();

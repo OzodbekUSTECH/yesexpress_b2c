@@ -59,7 +59,7 @@ const LoginForm = () => {
 				await getVerificationCode({ phone_number }).unwrap();
 				setShowCodeInput(true);
 				resetField('code');
-			} catch (err) {
+			} catch {
 				setError('Ошибка при отправке кода.');
 			}
 		} else {
@@ -84,7 +84,7 @@ const LoginForm = () => {
 				toast.success('Успешный вход!')
 				router.push('/');
 
-			} catch (err) {
+			} catch {
 				setError('Неверный код подтверждения.');
 			}
 		}

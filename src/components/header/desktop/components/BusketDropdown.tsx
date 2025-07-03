@@ -6,11 +6,8 @@ import {
   Divider,
   IconButton,
   Menu,
-  MenuItem,
   Typography,
   Avatar,
-  ListItemIcon,
-  ListItemText,
 } from '@mui/material';
 import {
   ShoppingBasket,
@@ -27,7 +24,6 @@ import {
   decrementQuantity,
   clearCart,
 } from '@/src/lib/store/features/CartSlice';
-import Image from 'next/image';
 import foodImg from '@/src/assets/images/food.png';
 import {formatNumberWithSpaces} from "@/src/helpers/formatNumberWithSpaces";
 

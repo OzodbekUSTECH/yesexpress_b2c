@@ -26,12 +26,12 @@ export default function LoaderWrapper({ children }: LoaderWrapperProps) {
             }, 1500); // adjust as needed
             return () => clearTimeout(timeout);
         }
-    }, [isLoading]);
+    }, [isLoading, dispatch]);
 
     // Hide loader instantly when route/pathname changes
     useEffect(() => {
         dispatch(setLoading(false));
-    }, [pathname]);
+    }, [pathname, dispatch]);
 
     return (
         <>
