@@ -1,5 +1,5 @@
 import InstitutionPageClient from "./InstitutionPageClient";
-import {categoryType, institutionType, productType} from "@/src/types";
+import {categoryType, institutionType} from "@/src/types";
 
 export default async function InstitutionPagePage({
 	  params,
@@ -23,6 +23,8 @@ export default async function InstitutionPagePage({
 		const products = await productRes.json();
 		productsByCategory[category.id] = products;
 	}
+
+	console.log(institution)
 
 	return (
 		<InstitutionPageClient

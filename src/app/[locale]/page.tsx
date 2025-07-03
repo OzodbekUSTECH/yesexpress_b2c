@@ -2,11 +2,12 @@ import type {Metadata} from "next";
 import Slider from "@/src/components/slider/Slider";
 
 import "keen-slider/keen-slider.min.css";
-import FilterPanel from "@/src/components/home/FilterPanel";
-import RestaurantItem from "@/src/components/home/RestaurantItem";
-import {cookieToken, institutionType} from "@/src/types";
+import {cookieToken} from "@/src/types";
 import {Suspense} from "react";
 import {getTokenFromCookie} from "@/src/helpers/getTokenFromCookies";
+import BannerSlider from "@/src/components/banners/BannerSlider";
+import StoryBar from "@/src/components/stories/StoryBar";
+import InstitutionsSection from "@/src/components/home/InstitutionsSection";
 
 export const metadata: Metadata = {
 	title: "Yes Express!",
@@ -16,30 +17,42 @@ export const metadata: Metadata = {
 
 
 export default async function Home() {
-	const data = await fetch(`${process.env.WEB_APP_URL}/institutions/?address=348&lat=39.6751743244909&long=66.9513492982867`)
+	const { auth, token }: cookieToken = await getTokenFromCookie();
+	const data = await fetch(`${process.env.WEB_APP_URL}/institutions/?lat=39.6751743244909&long=66.9513492982867`, {
+		method: "GET",
+		headers: auth ? {
+			'Authorization': `Token ${token}`
+		} : {}
+	})
 	const institutions = await data.json()
-	const { auth }: cookieToken = await getTokenFromCookie();
+
+	const bannersData = await fetch(`${process.env.WEB_APP_URL}/banner/`, {
+		method: "GET",
+		headers: auth ? {
+			'Authorization': `Token ${token}`
+		} : {}
+	})
+
+	const banners = await bannersData.json();
+
+	const storiesData = await fetch(`${process.env.WEB_APP_URL}/stories/stories-list/`, {
+		method: "GET",
+		headers: auth ? {
+			'Authorization': `Token ${token}`
+		} : {}
+	})
+
+	const stories = await storiesData.json();
+
 	return (
 		<Suspense fallback={null}>
 			<main className="mt-30">
 				<div className="container mx-auto px-8 space-y-4">
-					{/*{!auth && (*/}
-					{/*	<>*/}
-					{/*		<h2 className="home-title">Вы заказывали: </h2>*/}
-					{/*		<Slider />*/}
-					{/*	</>*/}
-					{/*)}*/}
-					<FilterPanel />
+					<StoryBar stories={stories}/>
+					<BannerSlider banners={banners.results}/>
 					<h2 className="home-title">Предложения: </h2>
 					<Slider institutions={institutions.results}/>
-					<div className="my-10 space-y-4">
-						<h2 className="home-title">Рестораны</h2>
-						<div className="home-restaurants">
-							{institutions.results.map((institution: institutionType) => (
-								<RestaurantItem key={institution.id} institution={institution} />
-							))}
-						</div>
-					</div>
+					<InstitutionsSection/>
 				</div>
 			</main>
 		</Suspense>

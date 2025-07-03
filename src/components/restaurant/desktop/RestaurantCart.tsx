@@ -1,41 +1,96 @@
-import { Minus, Plus } from "lucide-react";
-import { productType } from "@/src/types";
-import Image from "next/image";
-import { formatNumberWithSpaces } from "@/src/helpers/formatNumberWithSpaces";
-import { useLocale } from 'next-intl';
+'use client';
+
+import {
+    Box,
+    Button,
+    IconButton,
+    Typography,
+    Card,
+    CardContent,
+} from '@mui/material';
+import { Add as Plus, Remove as Minus } from '@mui/icons-material';
+import Image from 'next/image';
+import { useDispatch, useSelector } from 'react-redux';
+import { RootState } from '@/src/lib/store/store';
+import { incrementQuantity, decrementQuantity } from '@/src/lib/store/features/CartSlice';
+import { productType } from '@/src/types';
+import { formatNumberWithSpaces } from '@/src/helpers/formatNumberWithSpaces';
 
 interface Props {
     product: productType;
 }
 
 const RestaurantCart = ({ product }: Props) => {
-    const locale = useLocale();
+    const dispatch = useDispatch();
+    const cartItem = useSelector((state: RootState) =>
+        state.cart.items.find((item) => item.id === product.id)
+    );
 
-    // Map locale to product name key
-    const nameByLocale = {
-        ru: product.name_ru,
-        en: product.name_en,
-        uz: product.name_uz
-    };
-
-    const productName = nameByLocale[locale as keyof typeof nameByLocale] || product.name_ru;
+    const quantity = cartItem?.quantity || 0;
 
     return (
-        <div className="bg-white w-full rounded-2xl p-2 2xl:p-4">
-            <div className="flex flex-col items-center">
-                <Image width={300} height={300} priority src={product.image} alt="food-img" />
-                <div className="space-y-1 mt-2 w-full *:text-left">
-                    <h4 className="text-3xl font-medium ">
+        <Card sx={{ borderRadius: 4 }}>
+            <CardContent sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2 }}>
+                <Image
+                    src={product.image}
+                    alt={product.name_ru}
+                    width={300}
+                    height={300}
+                    style={{ borderRadius: 16 }}
+                />
+                <Box width="100%" textAlign="left">
+                    <Typography variant="h5" fontWeight="bold">
                         {formatNumberWithSpaces(product.price_display)} sum
-                    </h4>
-                    <span className="block">{productName}</span>
-                </div>
-            </div>
-            <div className="restaurant-cart-button select-none">
-                <Plus />
-                <span>Add</span>
-            </div>
-        </div>
+                    </Typography>
+                    <Typography variant="body1">{product.name_ru}</Typography>
+                </Box>
+
+                {quantity === 0 ? (
+                    <Button
+                        variant="outlined"
+                        startIcon={<Plus />}
+                        onClick={() =>
+                            dispatch(
+                                incrementQuantity({
+                                    id: product.id,
+                                    name: product.name_ru,
+                                    image: product.image,
+                                    price: product.price_display,
+                                })
+                            )
+                        }
+                        sx={{ borderRadius: 4 }}
+                    >
+                        Add
+                    </Button>
+                ) : (
+                    <Box display="flex" alignItems="center" gap={2}>
+                        <IconButton
+                            color="primary"
+                            onClick={() => dispatch(decrementQuantity(product.id))}
+                        >
+                            <Minus />
+                        </IconButton>
+                        <Typography fontWeight="bold">{quantity}</Typography>
+                        <IconButton
+                            color="primary"
+                            onClick={() =>
+                                dispatch(
+                                    incrementQuantity({
+                                        id: product.id,
+                                        name: product.name_ru,
+                                        image: product.image,
+                                        price: product.price_display,
+                                    })
+                                )
+                            }
+                        >
+                            <Plus />
+                        </IconButton>
+                    </Box>
+                )}
+            </CardContent>
+        </Card>
     );
 };
 

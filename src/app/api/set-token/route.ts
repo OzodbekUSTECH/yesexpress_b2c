@@ -7,11 +7,16 @@ export async function POST(req: Request) {
 		return new Response(JSON.stringify({ error: 'Token missing' }), { status: 400 });
 	}
 
-	cookies().set('access_token', token, {
+	// Set expiration far in the future (e.g., 100 years from now)
+	const farFuture = new Date();
+	farFuture.setFullYear(farFuture.getFullYear() + 100);
+
+	(await cookies()).set('access_token', token, {
 		httpOnly: true,
 		secure: process.env.NODE_ENV === 'production',
 		sameSite: 'strict',
 		path: '/',
+		expires: farFuture, // Set expiration here
 	});
 
 	return new Response(JSON.stringify({ success: true }), { status: 200 });

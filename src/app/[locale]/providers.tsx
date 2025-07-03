@@ -8,6 +8,7 @@ import { AppRouterCacheProvider } from '@mui/material-nextjs/v15-appRouter';
 import theme from "@/src/theme";
 import { ThemeProvider } from '@mui/material/styles';
 import LoaderWrapper from "@/src/components/app/LoadingScreen";
+import 'swiper/css';
 
 interface Props {
 	children: React.ReactNode;

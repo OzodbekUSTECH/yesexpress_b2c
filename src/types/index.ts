@@ -96,7 +96,7 @@ export type categoryType = {
 export type institutionType = {
 	id: number | null,
 	name: string | null,
-	image: string | null,
+	image: string,
 	rating: number,
 	category_set: categoryType[]
 }
@@ -119,4 +119,62 @@ export type userType = {
 	last_name: string | null;
 	phone_number: string | null;
 	token: string | null;
+}
+
+export interface CartItem extends productType {
+	quantity: number;
+}
+
+export type bannerType = {
+	img_ru: string,
+	img_uz: string,
+	img_en: string,
+	is_active: boolean,
+	position: number,
+	start_date: string,
+	end_date: string,
+	title_ru: string,
+	title_uz: string,
+	title_en: string,
+	description: string,
+	category: null,
+	file_type: string
+}
+
+export type story = {
+	id: number,
+	title: string,
+	image_stories_ru: string,
+	image_stories_en: string,
+	image_stories_uz: string,
+	created_at: string,
+	url_link: string | null,
+	institution_data: {
+		id: number,
+		name: string,
+		logo: string,
+	},
+	file_type: "image" | "video"
+}
+
+export type institutionCategory = {
+	id: number,
+	title_ru: string,
+	title_uz: string,
+	title_en: string,
+	icon: null,
+	image: string
+}
+
+export type addressType = {
+	id: number,
+	name: string,
+	region: number,
+	street: string,
+	flat_number: number,
+	floor: number,
+	longitude: string,
+	latitude: string,
+	is_current: boolean,
+	reference_point: string
 }

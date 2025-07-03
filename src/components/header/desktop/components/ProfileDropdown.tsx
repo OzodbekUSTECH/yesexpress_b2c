@@ -8,9 +8,14 @@ import {
 import { DropdownMenuGroup } from "@radix-ui/react-dropdown-menu";
 import { UserPen } from "lucide-react";
 import DropdownMenuOverlay from "../overlay/DropdownMenuOverlay";
-import Link from "next/link"; // ✅ FIXED
+import Link from "next/link";
+import {userType} from "@/src/types"; // ✅ FIXED
 
-const ProfileDropdown = () => {
+interface IUser {
+  user: userType | undefined
+}
+
+const ProfileDropdown = ({user}: IUser) => {
   return (
       <DropdownMenuOverlay>
         <DropdownMenuTrigger className="">
@@ -22,19 +27,20 @@ const ProfileDropdown = () => {
           </Link>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="p-4 rounded-3xl">
-          <DropdownMenuLabel className="w-[300px] flex items-center gap-3 px-2 py-3 rounded-2xl">
-            <h3 className="font-medium text-lg">Username</h3>
+          <DropdownMenuLabel className="w-[300px] flex flex-col items-start gap-3 px-2 py-3 rounded-2xl">
+            <h3 className="font-medium text-lg">{user?.first_name} {user?.last_name}</h3>
+            <h3 className="font-medium text-lg">{user?.phone_number}</h3>
           </DropdownMenuLabel>
           <DropdownMenuSeparator />
           <DropdownMenuGroup className="space-y-2">
             <DropdownMenuItem>
               <Link className="block w-full" href="/user/dashboard">
-                <span className="text-lg">My Information</span>
+                <span className="text-lg">Профиль</span>
               </Link>
             </DropdownMenuItem>
             <DropdownMenuItem>
               <Link className="block w-full" href="/auth">
-                <span className="text-lg">Log out</span>
+                <span className="text-lg">Выйти</span>
               </Link>
             </DropdownMenuItem>
           </DropdownMenuGroup>

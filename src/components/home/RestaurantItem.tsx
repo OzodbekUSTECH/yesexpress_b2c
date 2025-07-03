@@ -11,11 +11,9 @@ interface IProps {
 
 const RestaurantItem = (props: IProps) => {
 
-	console.log(props.institution);
-
 	return (
 		<div className="w-full">
-			<Link href={`/institution/${props.institution.id}/`}>
+			<Link href={`/ru/institution/${props.institution.id}/`}>
 				<div className="flex flex-col gap-2">
 					<div
 						style={{ height: IMG_HEIGHT }}
@@ -25,6 +23,7 @@ const RestaurantItem = (props: IProps) => {
 							src={props?.institution?.image}
 							alt="food-jpg"
 							fill
+							sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
 							style={{ objectFit: 'cover' }}
 						/>
 						<div className="food-img-overlay" />
@@ -40,10 +39,6 @@ const RestaurantItem = (props: IProps) => {
 						<div className="flex items-center gap-1">
 							<CarFront size={20} />
 							<span className="text-sm">15 - 25 min</span>
-						</div>
-						<div className="flex items-center gap-1">
-							<button className="food-badge">Free Delivery</button>
-							<button className="food-badge">You ordered</button>
 						</div>
 					</div>
 				</div>

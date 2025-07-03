@@ -1,7 +1,6 @@
 'use client';
 
 import AddressDropDown from "./components/AddressDropdown";
-import NotificatonDropdown from "./components/NotificatonDropdown";
 import LanguageDropdown from "./components/LanguageDropdown";
 import BusketDropdown from "./components/BusketDropdown";
 import ProfileDropdown from "./components/ProfileDropdown";
@@ -15,8 +14,6 @@ import {useGetUserInfoQuery} from "@/src/lib/store/slices/UserSlice";
 const Header = () => {
 	const [isScrolled, setIsScrolled] = useState(false);
 	const {data: user} = useGetUserInfoQuery()
-
-	console.log("user", user)
 
 
 	useEffect(() => {
@@ -53,7 +50,7 @@ const Header = () => {
 			<div className="flex items-center 2xl:gap-8 gap-5 flex-none">
 				<LanguageDropdown />
 				<BusketDropdown />
-				<ProfileDropdown />
+				<ProfileDropdown user={user} />
 			</div>
 		</header>
 	);

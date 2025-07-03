@@ -22,7 +22,7 @@ export default function InstitutionPageClient({
 	const sidebarRef = useRef<HTMLDivElement | null>(null);
 	const sectionRefs = useRef<Record<string, HTMLElement | null>>({});
 
-	const scrollToCategory = (id: string) => {
+	const scrollToCategory = (id: number) => {
 		const el = sectionRefs.current[id];
 		if (el) {
 			el.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -33,15 +33,15 @@ export default function InstitutionPageClient({
 		<div className="bg-gray-100 h-full">
 			<div className="lg:container mx-auto lg:pt-30 px-5 pt-8 flex gap-20">
 				<aside className="w-55 relative" ref={sidebarRef}>
-					<div className="fixed w-55">
+					<div className="fixed w-55 ">
 						<Link className="restaurant-back-button" href={"/"}>
 							<ArrowLeft size={20} className="cursor-pointer rounded-full" />
 							<span className="font-medium">All restaurants</span>
 						</Link>
 
-						<nav className="mt-8">
+						<nav className="mt-8 ">
 							<h3 className="font-medium text-2xl">Menu</h3>
-							<ul className="list-none mt-2 space-y-2 select-none">
+							<ul className="list-none space-y-2 select-none overflow-y-auto">
 								{institution.category_set.map(({ id, name_ru }) => (
 									<li
 										key={id}

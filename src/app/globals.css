@@ -221,11 +221,11 @@ html {
 
 /*  =========================== Filter-Panel =========================== */
 .filter-items {
-  @apply flex items-center justify-between gap-2 bg-gray-200 rounded-2xl w-full px-2 py-2 relative overflow-hidden max-sm:overflow-x-scroll;
+  @apply flex items-center justify-between gap-2 rounded-2xl w-full px-2 py-2 relative overflow-x-scroll max-sm:overflow-x-scroll;
 }
 
 .filter-item {
-  @apply whitespace-nowrap rounded-full py-2 px-4 text-sm hover:bg-gray-300 border-none ring-0;
+  @apply whitespace-nowrap rounded-full py-2 px-4 text-sm border-none ring-0 flex flex-col justify-center items-center gap-1;
 }
 
 /* =========================== Sidebar =========================== */
@@ -284,4 +284,29 @@ html {
   left: 0;
   width: 100%;
   height: 3px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;  /* Transparent track */
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #54B24E; /* Green thumb */
+  border-radius: 10px;
+  border: 2px solid transparent; /* Optional spacing effect */
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #469B42; /* Darker green on hover */
+}
+
+/* For Firefox */
+.scrollable-element {
+  scrollbar-width: thin;
+  scrollbar-color: #54B24E transparent;
 }
