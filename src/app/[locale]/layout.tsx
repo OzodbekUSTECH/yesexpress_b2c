@@ -1,4 +1,3 @@
-// src/app/[locale]/layout.tsx
 import { notFound } from 'next/navigation';
 import { hasLocale } from 'next-intl';
 import { routing } from '@/src/i18n/routing';
@@ -19,23 +18,24 @@ export const metadata: Metadata = {
 	description: 'Закажите еду быстро и вкусно!',
 };
 
-type Props = {
-	children: React.ReactNode;
-	params: { locale: string };
-};
-
+// ✅ This remains correct
 export function generateStaticParams() {
 	return routing.locales.map((locale) => ({ locale }));
 }
 
+// ✅ Fix: remove `params` from Props since we use `getLocale()`
+type Props = {
+	children: React.ReactNode;
+};
+
 export default async function RootLayout({ children }: Props) {
-	const locale = await getLocale(); // ✅ Resolved automatically
+	const locale = await getLocale(); // ✅ Safe way to get the locale
 
 	if (!hasLocale(routing.locales, locale)) {
 		notFound();
 	}
 
-	const messages = await getMessages({ locale });
+	const messages = await getMessages({ locale }); // ✅ Also safe
 
 	return (
 		<html lang={locale}>
