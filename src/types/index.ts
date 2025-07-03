@@ -121,9 +121,14 @@ export type userType = {
 	token: string | null;
 }
 
-export interface CartItem extends productType {
+export type CartItem = {
+	id: number;
+	name: string;
+	image: string;
+	price: number;
 	quantity: number;
-}
+	options: number[];
+};
 
 export type bannerType = {
 	img_ru: string,

@@ -25,6 +25,7 @@ import {
 import foodImg from '@/src/assets/images/food.png';
 import {formatNumberWithSpaces} from "@/src/helpers/formatNumberWithSpaces";
 import {IoMdTrash} from "react-icons/io";
+import {CartItem} from "@/src/types";
 
 const BusketDropdown = () => {
 	const cart = useSelector((state: RootState) => state.cart.items);
@@ -41,8 +42,13 @@ const BusketDropdown = () => {
 
 	const handleClose = () => setAnchorEl(null);
 
-	console.log(cart)
+	const handleDecrement = (item: CartItem) => {
+		dispatch(decrementQuantity({ id: item.id, options: item.options }));
+	};
 
+	const handleIncrement = (item: CartItem) => {
+		dispatch(incrementQuantity(item));
+	};
 	return (
 		<>
 			<Button
@@ -94,11 +100,11 @@ const BusketDropdown = () => {
 								borderRadius={2}
 								px={1}
 							>
-								<IconButton onClick={() => dispatch(decrementQuantity(item.id))}>
+								<IconButton onClick={() => handleDecrement(item)}>
 									<Minus fontSize="small" />
 								</IconButton>
 								<Typography fontWeight="bold">{item.quantity}</Typography>
-								<IconButton onClick={() => dispatch(incrementQuantity(item.id))}>
+								<IconButton onClick={() => handleIncrement(item)}>
 									<Plus fontSize="small" />
 								</IconButton>
 							</Box>

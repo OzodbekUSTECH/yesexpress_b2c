@@ -8,7 +8,6 @@ import { getLocale, getMessages } from 'next-intl/server';
 import Providers from './providers';
 import Header from "@/src/components/header/desktop/Header";
 import { Toaster } from "react-hot-toast";
-import RouteLoader from "@/src/components/app/RouteLoader";
 
 const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] });
 const geistMono = Geist_Mono({ variable: '--font-geist-mono', subsets: ['latin'] });
@@ -42,7 +41,6 @@ export default async function RootLayout({ children }: Props) {
 		<body className={`${geistSans.variable} ${geistMono.variable}`}>
 		<Providers locale={locale} messages={messages}>
 			<Toaster />
-			<RouteLoader />
 			<Header />
 			{children}
 		</Providers>
