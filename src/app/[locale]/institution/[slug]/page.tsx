@@ -1,10 +1,10 @@
 import InstitutionPageClient from "./InstitutionPageClient";
-import {categoryType, institutionType} from "@/src/types";
+import { categoryType, institutionType } from "@/src/types";
 
 export default async function InstitutionPagePage({
-	  params,
-  }: {
-	params: { slug: string };
+													  params,
+												  }: {
+	params: Promise<{ slug: string }>; // ✅ explicitly typed as Promise
 }) {
 	const { slug } = await params;
 
@@ -13,17 +13,15 @@ export default async function InstitutionPagePage({
 	});
 	const institution: institutionType = await res.json();
 
-
 	const productsByCategory: Record<string, categoryType[]> = {};
+
 	for (const category of institution.category_set) {
-		// Fetch products per category if API provides
 		const productRes = await fetch(
 			`${process.env.WEB_APP_URL}/product-categories/${category.id}/`,
 			{ cache: "no-store" }
 		);
 		productsByCategory[category.id] = await productRes.json();
 	}
-
 
 	return (
 		<InstitutionPageClient
@@ -33,3 +31,4 @@ export default async function InstitutionPagePage({
 		/>
 	);
 }
+
