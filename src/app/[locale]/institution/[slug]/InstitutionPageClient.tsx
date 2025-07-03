@@ -11,7 +11,7 @@ import Image from "next/image";
 interface Props {
 	institution: institutionType;
 	categories: categoryType[];
-	productsByCategory: Record<string, categoryType[]>;
+	productsByCategory: Record<string, categoryType>; // not categoryType[]
 }
 
 export default function InstitutionPageClient({
