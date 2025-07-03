@@ -1,12 +1,12 @@
 // src/app/[locale]/layout.tsx
-
 import { notFound } from 'next/navigation';
 import { hasLocale } from 'next-intl';
+import { getMessages, getLocale } from 'next-intl/server';
 import { routing } from '@/src/i18n/routing';
 import '@/src/app/globals.css';
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
-import {Toaster} from "react-hot-toast";
+import { Toaster } from "react-hot-toast";
 import { ProvidersWrapper } from './provoderWrapper';
 import RouteLoader from "@/src/components/app/RouteLoader";
 
@@ -18,18 +18,20 @@ export const metadata: Metadata = {
 	description: 'Закажите еду быстро и вкусно!',
 };
 
-export default function LocaleLayout({
-										 children,
-										 params,
-									 }: {
+// ✅ Mark this as async
+export default async function LocaleLayout({
+											   children
+										   }: {
 	children: React.ReactNode;
-	params: { locale: string };
 }) {
-	const locale = params.locale;
+	// ✅ Safely resolve locale from next-intl
+	const locale = await getLocale();
 
+	// ✅ Fallback if invalid locale
 	if (!hasLocale(routing.locales, locale)) {
 		notFound();
 	}
+
 
 	return (
 		<html lang={locale}>
