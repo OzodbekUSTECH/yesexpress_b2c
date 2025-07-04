@@ -26,8 +26,6 @@ const Header = () => {
 		return () => window.removeEventListener("scroll", handleScroll);
 	}, []);
 
-	console.log(cart)
-
 	return (
 		<header
 			className={`header-wrapper ${

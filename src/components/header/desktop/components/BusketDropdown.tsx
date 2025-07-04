@@ -22,7 +22,6 @@ import {
 	decrementQuantity,
 	clearCart,
 } from '@/src/lib/store/features/CartSlice';
-import foodImg from '@/src/assets/images/food.png';
 import {formatNumberWithSpaces} from "@/src/helpers/formatNumberWithSpaces";
 import {IoMdTrash} from "react-icons/io";
 import {CartItem} from "@/src/types";
@@ -81,7 +80,7 @@ const BusketDropdown = () => {
 							borderBottom="1px solid #eee"
 						>
 							<Avatar
-								src={item.image || foodImg.src}
+								src={item.image || ''}
 								variant="rounded"
 								sx={{ width: 56, height: 56, mr: 2 }}
 							/>
