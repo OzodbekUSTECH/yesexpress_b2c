@@ -6,7 +6,7 @@ import Link from "next/link";
 import RestaurantBadge from "@/src/components/restaurant/RestaurantBadge";
 import RestaurantCart from "@/src/components/restaurant/desktop/RestaurantCart";
 import { institutionType, categoryType, productType } from "@/src/types";
-import Image from "next/image";
+
 
 interface Props {
 	institution: institutionType;
@@ -59,10 +59,9 @@ export default function InstitutionPageClient({
 				<div className="grow pb-10">
 					{/* Header Image */}
 					<div className="relative group lg:h-[380px] h-[300px] w-full rounded-3xl overflow-hidden">
-						<Image
+						<img
 							style={{objectFit: "cover"}}
-							priority
-							fill
+							className={'h-full w-full'}
 							src={institution.image}
 							alt="restaurant-bg"
 						/>

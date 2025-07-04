@@ -1,7 +1,7 @@
 import { CarFront, Star } from "lucide-react";
 import Link from "next/link";
 import {institutionType} from "@/src/types";
-import Image from "next/image";
+
 
 const IMG_HEIGHT = 200;
 
@@ -19,10 +19,10 @@ const RestaurantItem = (props: IProps) => {
 						style={{ height: IMG_HEIGHT }}
 						className="food-img-wrapper group"
 					>
-						<Image
+						<img
 							src={props?.institution?.image}
 							alt="food-jpg"
-							fill
+							className={'w-full h-full'}
 							sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
 							style={{ objectFit: 'cover' }}
 						/>

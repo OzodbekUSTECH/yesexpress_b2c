@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { ArrowUpNarrowWide } from "lucide-react";
 import { institutionCategory } from "@/src/types";
-import Image from "next/image";
+
 
 interface FilterPanelProps {
 	setActiveCategory: (value: number) => void;
@@ -48,7 +48,7 @@ export default function FilterPanel({ activeCategory, setActiveCategory, categor
 						onClick={() => toggleFilter(option.id)}
 						className="filter-item"
 					>
-						<Image src={option.image} width={64} height={64} alt="icon" />
+						<img src={option.image} width={64} height={64} alt="icon" />
 						<span
 							className={`text-lg rounded-xl py-1 px-3 ${
 								activeCategory === option.id

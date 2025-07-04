@@ -18,7 +18,7 @@ import {
     Radio,
 } from '@mui/material';
 import { Add as Plus, Remove as Minus } from '@mui/icons-material';
-import Image from 'next/image';
+
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '@/src/lib/store/store';
 import { incrementQuantity, decrementQuantity } from '@/src/lib/store/features/CartSlice';
@@ -117,7 +117,7 @@ const RestaurantCart = ({ product }: Props) => {
         <>
             <Card sx={{ borderRadius: 4 }}>
                 <CardContent sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2 }}>
-                    <Image
+                    <img
                         src={product.image}
                         alt={product.name_ru}
                         width={300}

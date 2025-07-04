@@ -2,7 +2,6 @@
 
 import { Box, Typography, Stack } from '@mui/material';
 import { useState } from 'react';
-import Image from 'next/image';
 import CodeForm from "@/src/components/authorization/components/CodeForm";
 import PhoneForm from "@/src/components/authorization/components/PhoneForm";
 
@@ -21,7 +20,7 @@ export default function LoginForm() {
 			}}
 		>
 			<Stack spacing={2}>
-				<Image src="/logo.png" alt="Logo" width={70} height={70} />
+				<img src="/logo.png" alt="Logo" width={70} height={70} />
 				<Typography variant="h5" align="center">
 					Вход
 				</Typography>

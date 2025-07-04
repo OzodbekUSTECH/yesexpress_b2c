@@ -1,19 +1,16 @@
 'use client';
 
 import LogInForm from "@/src/components/authorization/LogInForm";
-import Image from "next/image";
 
 const Page = () => {
 	return (
 		<>
 			{/* Background image */}
 			<div className="absolute inset-0 -z-10">
-				<Image
+				<img
 					src="/auth-bg.jpg"
 					alt="auth-bg"
-					fill
-					className="object-cover"
-					priority // optional: loads the image faster
+					className="object-cover w-screen h-screen"
 				/>
 			</div>
 

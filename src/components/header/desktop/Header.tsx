@@ -8,7 +8,7 @@ import SearchForRestaurants from "./components/SearchForRestaurants";
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import Image from "next/image";
+
 import {useGetUserInfoQuery} from "@/src/lib/store/slices/UserSlice";
 import {useSelector} from "react-redux";
 import { RootState } from "@/src/lib/store/store";
@@ -38,7 +38,7 @@ const Header = () => {
 		>
 			<div className="flex items-center gap-5 grow">
 				<Link href="/">
-					<Image
+					<img
 						width={70}
 						height={70}
 						src="/logo.png"

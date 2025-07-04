@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { useLocale } from 'next-intl';
-import Image from 'next/image';
+
 import { story } from '@/src/types';
 import Stories from 'stories-react';
 import 'stories-react/dist/index.css';
@@ -46,13 +46,11 @@ const StoriesBar = ({ stories }: StoriesBarProps) => {
 							className="relative w-16 h-16 rounded-full border-3"
 							style={{ borderColor: '#53B14D' }}
 						>
-							<Image
+							<img
 								src={getImageByLocale(story)}
 								alt={story.title}
-								fill
-								className="rounded-full object-cover"
+								className="rounded-full object-cover w-full h-full"
 								sizes="64px"
-								priority
 							/>
 						</div>
 					</div>
