@@ -32,7 +32,6 @@ const theme = createTheme({
 				size: "small", // Set default size to small
 			},
 		},
-
 		MuiList: {
 			styleOverrides: {
 				root: {
@@ -40,9 +39,17 @@ const theme = createTheme({
 				},
 			},
 		},
-		MuiButton:{
+		MuiButton: {
 			defaultProps: {
-				disableElevation:true,
+				disableElevation: true,
+			},
+			styleOverrides: {
+				root: ({ ownerState }: any) => ({
+					borderRadius: '16px',
+					...(ownerState.variant === 'contained' && {
+						color: 'white',
+					}),
+				}),
 			},
 		},
 		MuiMenuItem: {
@@ -60,7 +67,7 @@ const theme = createTheme({
 		MuiCard: {
 			styleOverrides: {
 				root: {
-					borderRadius:'10px',
+					borderRadius:'24px',
 					boxShadow:'none',
 					border: '1px solid rgb(230, 235, 241)',
 				}

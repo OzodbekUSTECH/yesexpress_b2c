@@ -1,26 +1,27 @@
 'use client';
 
 import { ArrowLeft, Info, Star, Truck } from "lucide-react";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import RestaurantBadge from "@/src/components/restaurant/RestaurantBadge";
 import RestaurantCart from "@/src/components/restaurant/desktop/RestaurantCart";
 import { institutionType, categoryType, productType } from "@/src/types";
-
+import Image from "next/image";
 
 interface Props {
 	institution: institutionType;
 	categories: categoryType[];
-	productsByCategory: Record<string, categoryType>; // not categoryType[]
+	productsByCategory: Record<string, categoryType>;
 }
 
 export default function InstitutionPageClient({
-	  institution,
-	  categories,
-	  productsByCategory
-  }: Props) {
+												  institution,
+												  categories,
+												  productsByCategory
+											  }: Props) {
 	const sidebarRef = useRef<HTMLDivElement | null>(null);
 	const sectionRefs = useRef<Record<string, HTMLElement | null>>({});
+	const [activeCategory, setActiveCategory] = useState<number | null>(null);
 
 	const scrollToCategory = (id: number) => {
 		const el = sectionRefs.current[id];
@@ -29,24 +30,59 @@ export default function InstitutionPageClient({
 		}
 	};
 
+	// IntersectionObserver logic
+	useEffect(() => {
+		const handleScroll = () => {
+
+			let closestSectionId: number | null = null;
+			let minDistance = Number.POSITIVE_INFINITY;
+
+			Object.entries(sectionRefs.current).forEach(([id, el]) => {
+				if (!el) return;
+
+				const rect = el.getBoundingClientRect();
+				const offset = Math.abs(rect.top - 120); // 120px from top, adjust based on your layout
+
+				if (offset < minDistance) {
+					minDistance = offset;
+					closestSectionId = Number(id);
+				}
+			});
+
+			if (closestSectionId !== null && closestSectionId !== activeCategory) {
+				setActiveCategory(closestSectionId);
+			}
+		};
+
+		window.addEventListener("scroll", handleScroll, { passive: true });
+		handleScroll(); // Initial check
+
+		return () => window.removeEventListener("scroll", handleScroll);
+	}, [activeCategory]);
+
+
 	return (
 		<div className="bg-gray-100 h-full">
 			<div className="lg:container mx-auto lg:pt-30 px-5 pt-8 flex gap-20">
 				<aside className="w-55 relative" ref={sidebarRef}>
-					<div className="fixed w-55 ">
+					<div className="fixed w-55">
 						<Link className="restaurant-back-button" href={"/"}>
 							<ArrowLeft size={20} className="cursor-pointer rounded-full" />
 							<span className="font-medium">All restaurants</span>
 						</Link>
 
-						<nav className="mt-8 ">
+						<nav className="mt-8">
 							<h3 className="font-medium text-2xl">Menu</h3>
 							<ul className="list-none space-y-2 select-none overflow-y-auto">
 								{institution.category_set.map(({ id, name_ru }) => (
 									<li
 										key={id}
 										onClick={() => scrollToCategory(id)}
-										className="restaurant-sidebar-link"
+										className={`restaurant-sidebar-link ${
+											activeCategory === id
+												? "bg-white text-black font-semibold"
+												: "text-gray-700 hover:bg-white"
+										}`}
 									>
 										{name_ru}
 									</li>
@@ -59,9 +95,10 @@ export default function InstitutionPageClient({
 				<div className="grow pb-10">
 					{/* Header Image */}
 					<div className="relative group lg:h-[380px] h-[300px] w-full rounded-3xl overflow-hidden">
-						<img
-							style={{objectFit: "cover"}}
-							className={'h-full w-full'}
+						<Image
+							style={{ objectFit: "cover" }}
+							priority
+							fill
 							src={institution.image}
 							alt="restaurant-bg"
 						/>
@@ -86,12 +123,12 @@ export default function InstitutionPageClient({
 							ref={(el) => {
 								sectionRefs.current[id] = el;
 							}}
-							className="mt-5 space-y-5 mb-10 scroll-mt-32"
+							className="mt-5 space-y-5 mb-10 scroll-mt-[120px]" // <- this helps align scroll
 						>
 							<h2 className="text-4xl font-bold">{name_ru}</h2>
 							<div className="mt-4 grid grid-cols-1 mobile-l:grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-y-[16px] gap-x-[16px]">
-								{productsByCategory && productsByCategory[id].product_set.map((prod: productType) => (
-									<RestaurantCart product={prod} key={prod.id} />
+								{productsByCategory?.[id]?.product_set.map((prod: productType) => (
+									<RestaurantCart product={prod} key={prod.id} institutionId={institution.id} />
 								))}
 							</div>
 						</div>

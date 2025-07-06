@@ -1,6 +1,5 @@
 'use client';
 
-import LogInForm from "@/src/components/authorization/LogInForm";
 
 const Page = () => {
 	return (
@@ -16,7 +15,7 @@ const Page = () => {
 
 			{/* Main content */}
 			<div className="flex items-center justify-center min-h-screen px-5">
-				<LogInForm />
+
 			</div>
 		</>
 	);

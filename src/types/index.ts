@@ -183,3 +183,26 @@ export type addressType = {
 	is_current: boolean,
 	reference_point: string
 }
+
+export type cardType = {
+	id: number,
+	token: string | null,
+	expires: string,
+	hidden_number: string,
+	owner: number,
+	name: string,
+}
+
+export type promoType = {
+	name: string,
+	description: string,
+	sum: number,
+	code: string,
+	min_order_sum: number,
+	start_date: string,
+	end_date: string
+}
+
+export type promoError = {
+	promo_code: string[]
+}

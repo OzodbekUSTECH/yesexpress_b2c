@@ -1,3 +1,5 @@
+'use client'
+
 import {
 	DropdownMenuContent,
 	DropdownMenuItem,
@@ -9,30 +11,47 @@ import { DropdownMenuGroup } from "@radix-ui/react-dropdown-menu";
 import { UserPen } from "lucide-react";
 import DropdownMenuOverlay from "../overlay/DropdownMenuOverlay";
 import Link from "next/link";
-import {userType} from "@/src/types"; // ✅ FIXED
+import { useDispatch, useSelector } from "react-redux";
+import { RootState } from "@/src/lib/store/store";
+import { clearUser } from "@/src/lib/store/features/userSlice";
 
-interface IUser {
-	user: userType | undefined
-}
+const ProfileDropdown = ({openLogInDialog}: {openLogInDialog: () => void}) => {
+	const dispatch = useDispatch();
 
-const ProfileDropdown = ({user}: IUser) => {
+	// ✅ Always get fresh user from Redux
+	const user = useSelector((state: RootState) => state.user);
 
+	async function logoutUser() {
+		try {
+			// 1. Remove token cookie via API route
+			await fetch('/api/remove-token', {
+				method: 'POST',
+			});
+
+			// 2. Remove user from localStorage
+			localStorage.removeItem('user');
+
+			// 3. Clear Redux state
+			dispatch(clearUser());
+
+		} catch (error) {
+			console.error('Logout failed:', error);
+		}
+	}
 
 	return (
 		<DropdownMenuOverlay>
-			<DropdownMenuTrigger className="">
-				<Link
-					href="/"
-					className="block bg-green-600 rounded-full p-2 cursor-pointer"
-				>
+			<DropdownMenuTrigger asChild>
+				<button className="bg-green-600 rounded-full p-2 cursor-pointer">
 					<UserPen color="white" height={40} width={40} />
-				</Link>
+				</button>
 			</DropdownMenuTrigger>
-			{user && (
+
+			{user.phone_number ? (
 				<DropdownMenuContent align="end" className="p-4 rounded-3xl">
 					<DropdownMenuLabel className="w-[300px] flex flex-col items-start gap-3 px-2 py-3 rounded-2xl">
-						<h3 className="font-medium text-lg">{user?.first_name} {user?.last_name}</h3>
-						<h3 className="font-medium text-lg">{user?.phone_number}</h3>
+						<h3 className="font-medium text-lg">{user.first_name} {user.last_name}</h3>
+						<h3 className="font-medium text-lg">{user.phone_number}</h3>
 					</DropdownMenuLabel>
 					<DropdownMenuSeparator />
 					<DropdownMenuGroup className="space-y-2">
@@ -41,26 +60,22 @@ const ProfileDropdown = ({user}: IUser) => {
 								<span className="text-lg">Профиль</span>
 							</Link>
 						</DropdownMenuItem>
-						<DropdownMenuItem>
-							<Link className="block w-full" href="/auth">
-								<span className="text-lg">Выйти</span>
-							</Link>
+						<DropdownMenuItem onClick={logoutUser}>
+							<span className="text-lg">Выйти</span>
 						</DropdownMenuItem>
 					</DropdownMenuGroup>
 				</DropdownMenuContent>
-			)}
-			{!user && (
+			) : (
 				<DropdownMenuContent align="end" className="p-4 rounded-3xl">
 					<DropdownMenuGroup className="space-y-2">
-						<DropdownMenuItem>
-							<Link className="block w-full" href="/auth">
-								<span className="text-lg">Войти</span>
-							</Link>
+						<DropdownMenuItem onClick={() => openLogInDialog()}>
+							<span className="text-lg">Войти</span>
 						</DropdownMenuItem>
-
 					</DropdownMenuGroup>
 				</DropdownMenuContent>
 			)}
+
+
 		</DropdownMenuOverlay>
 	);
 };

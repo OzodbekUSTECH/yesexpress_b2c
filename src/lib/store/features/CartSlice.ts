@@ -11,32 +11,52 @@ type CartItem = {
 
 interface CartState {
 	items: CartItem[];
+	institutionId: number | null
 }
 
-const initialState: CartState = { items: [] };
+const initialState: CartState = {
+	items: [],
+	institutionId: 0,
+};
 
 const cartSlice = createSlice({
 	name: 'cart',
 	initialState,
 	reducers: {
-		incrementQuantity: (state, action: PayloadAction<CartItem>) => {
+		incrementQuantity: (state, action: PayloadAction<CartItem & { institutionId: number }>) => {
+			const { institutionId, ...itemPayload } = action.payload;
+
+			// If institution changed, clear the cart
+			if (state.institutionId !== 0 && state.institutionId !== institutionId) {
+				state.items = [];
+			}
+
+			state.institutionId = institutionId;
+
 			const item = state.items.find(
-				(i) => i.id === action.payload.id &&
-					JSON.stringify(i.options) === JSON.stringify(action.payload.options || [])
+				(i) =>
+					i.id === itemPayload.id &&
+					JSON.stringify(i.options) === JSON.stringify(itemPayload.options || [])
 			);
+
 			if (item) {
 				item.quantity += 1;
 			} else {
 				state.items.push({
-					...action.payload,
+					...itemPayload,
 					quantity: 1,
-					options: action.payload.options || [],
+					options: itemPayload.options || [],
 				});
 			}
 		},
-		decrementQuantity: (state, action: PayloadAction<{ id: number; options: number[] }>) => {
+
+		decrementQuantity: (
+			state,
+			action: PayloadAction<{ id: number; options: number[] }>
+		) => {
 			const itemIndex = state.items.findIndex(
-				(i) => i.id === action.payload.id &&
+				(i) =>
+					i.id === action.payload.id &&
 					JSON.stringify(i.options) === JSON.stringify(action.payload.options || [])
 			);
 
@@ -48,8 +68,10 @@ const cartSlice = createSlice({
 				}
 			}
 		},
+
 		clearCart: (state) => {
 			state.items = [];
+			state.institutionId = 0;
 		},
 	},
 });

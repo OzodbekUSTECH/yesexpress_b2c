@@ -38,8 +38,7 @@ const Slider = ({institutions}: Props) => {
     const slider = instanceRef.current;
     if (!slider) return;
 
-    console.log(slider);
-    
+
        
     slider.next();
   };

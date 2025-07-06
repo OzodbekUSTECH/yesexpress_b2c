@@ -8,16 +8,20 @@ import SearchForRestaurants from "./components/SearchForRestaurants";
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-
-import {useGetUserInfoQuery} from "@/src/lib/store/slices/UserSlice";
-import {useSelector} from "react-redux";
+import { useSelector } from "react-redux";
 import { RootState } from "@/src/lib/store/store";
+import {Dialog, DialogContent, DialogTitle} from "@mui/material";
+import LogInForm from "@/src/components/authorization/LogInForm";
+
 const Header = () => {
 	const [isScrolled, setIsScrolled] = useState(false);
-	const {data: user} = useGetUserInfoQuery()
 	const cart = useSelector((state: RootState) => state.cart);
+	const user = useSelector((state: RootState) => state.user);
+	const [open, setOpen] = useState(false);
 
+	const [mounted, setMounted] = useState(false);
 	useEffect(() => {
+		setMounted(true);
 		const handleScroll = () => {
 			setIsScrolled(window.scrollY > 30);
 		};
@@ -26,33 +30,29 @@ const Header = () => {
 		return () => window.removeEventListener("scroll", handleScroll);
 	}, []);
 
+	if (!mounted) return null;
+
 	return (
-		<header
-			className={`header-wrapper ${
-				isScrolled
-					? "shadow-md outline-none"
-					: " shadow-none"
-			}`}
-		>
+		<header className={`header-wrapper ${isScrolled ? "shadow-md outline-none" : "shadow-none"}`}>
 			<div className="flex items-center gap-5 grow">
 				<Link href="/">
-					<img
-						width={70}
-						height={70}
-						src="/logo.png"
-						alt="header-logo"
-					/>
+					<img width={70} height={70} src="/logo.png" alt="header-logo" />
 				</Link>
-
 				<SearchForRestaurants />
 				<AddressDropDown />
 			</div>
 
 			<div className="flex items-center 2xl:gap-8 gap-5 flex-none">
 				<LanguageDropdown />
-				{cart.items.length > 0 && (<BusketDropdown />)}
-				<ProfileDropdown user={user} />
+				{cart.items.length > 0 && <BusketDropdown user={user} openLogInDialog={() => setOpen(true)} />}
+				<ProfileDropdown openLogInDialog={() => setOpen(true)} />
 			</div>
+			<Dialog open={open} onClose={() => setOpen(false)}>
+				<DialogTitle>Войдите</DialogTitle>
+				<DialogContent>
+					<LogInForm />
+				</DialogContent>
+			</Dialog>
 		</header>
 	);
 };

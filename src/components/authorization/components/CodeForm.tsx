@@ -5,7 +5,6 @@ import * as yup from 'yup';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { TextField, Button } from '@mui/material';
 import { useVerifyUserMutation } from '@/src/lib/store/slices/AuthSlices';
-import { useRouter } from 'next/navigation';
 import { useDispatch } from 'react-redux';
 import { setUser } from '@/src/lib/store/features/userSlice';
 import toast from 'react-hot-toast';
@@ -31,7 +30,6 @@ export default function CodeForm({ phone_number, clearPhone }: { phone_number: s
 
 	const [verifyUser, { isLoading }] = useVerifyUserMutation();
 	const dispatch = useDispatch();
-	const router = useRouter();
 
 	const onSubmit = async (data: CodeFormData) => {
 		try {
@@ -48,7 +46,6 @@ export default function CodeForm({ phone_number, clearPhone }: { phone_number: s
 
 			dispatch(setUser(response));
 			toast.success('Успешный вход!');
-			router.push('/');
 		} catch {
 			toast.error('Неверный код подтверждения');
 		}

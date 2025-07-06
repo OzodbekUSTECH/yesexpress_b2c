@@ -14,13 +14,20 @@ export const InstitutionsApi = createApi({
 			return headers;
 		},
 	}),
-	tagTypes: ['institutions', 'categories'],
+	tagTypes: ['institutions', 'categories', 'delivery'],
 	endpoints: (builder) => ({
 		getInstitutions: builder.query<any, Record<string, string | number>>({
 			query: (params) => ({
 				url: '/institutions/',
 				method: 'GET',
 				params,
+			}),
+			providesTags: ['institutions'],
+		}),
+		getInstitutionDetail: builder.query<any, number>({
+			query: (id) => ({
+				url: `/institutions/${id}/`,
+				method: 'GET'
 			}),
 			providesTags: ['institutions'],
 		}),
@@ -31,10 +38,20 @@ export const InstitutionsApi = createApi({
 			}),
 			providesTags: ['categories']
 		}),
+		getDeliveryPrice: builder.query<any, {institution:number, address: number | undefined}>({
+			query: (params) => ({
+				url: `/courier/delivering-price`,
+				method: 'GET',
+				params
+			}),
+			providesTags: ['delivery'],
+		}),
 	}),
 });
 
 export const {
 	useGetInstitutionsQuery,
-	useGetInstitutionCategoryQuery
+	useGetInstitutionCategoryQuery,
+	useGetInstitutionDetailQuery,
+	useGetDeliveryPriceQuery
 } = InstitutionsApi;

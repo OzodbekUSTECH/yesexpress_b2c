@@ -1,6 +1,6 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import {getTokenFromLocalStorage} from "@/src/helpers/getTokenFromLocalStorage";
-import {addressType, userType} from "@/src/types";
+import {addressType, cardType, promoError, promoType, userType} from "@/src/types";
 
 export const UserApi = createApi({
 	reducerPath: 'UserApi',
@@ -14,7 +14,7 @@ export const UserApi = createApi({
 			return headers;
 		},
 	}),
-	tagTypes: ['user', 'address'],
+	tagTypes: ['user', 'address', 'cards', 'promo'],
 	endpoints: (builder) => ({
 		getUserInfo: builder.query<userType, void>({
 			query: () => ({
@@ -45,7 +45,30 @@ export const UserApi = createApi({
 				body: data
 			}),
 			invalidatesTags: ['address']
-		})
+		}),
+		getUserCards: builder.query<cardType[], void>({
+			query: () => ({
+				url: '/payme/payme-cards/',
+				method: 'GET'
+			}),
+			providesTags: ['cards']
+		}),
+		postNewCard: builder.mutation<cardType, Partial<cardType> >({
+			query: (data) => ({
+				url: `/payme/payme-cards/`,
+				method: 'POST',
+				body: data
+			}),
+			invalidatesTags: ['cards']
+		}),
+		getPromocodeInfo: builder.mutation<promoType | promoError, {promo_code: string} >({
+			query: (data) => ({
+				url: `/promo-codes/get-promo-code-info/`,
+				method: 'POST',
+				body: data
+			}),
+			invalidatesTags: ['promo']
+		}),
 	}),
 });
 
@@ -53,5 +76,8 @@ export const {
 	useGetUserInfoQuery,
 	useGetUserAddressesQuery,
 	useUpdateUserAddressMutation,
-	useAddUserAddressMutation
+	useAddUserAddressMutation,
+	useGetUserCardsQuery,
+	useGetPromocodeInfoMutation,
+	usePostNewCardMutation
 } = UserApi;

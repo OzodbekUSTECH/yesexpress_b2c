@@ -23,18 +23,20 @@ import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '@/src/lib/store/store';
 import { incrementQuantity, decrementQuantity } from '@/src/lib/store/features/CartSlice';
 import { productType } from '@/src/types';
-import {useEffect, useState} from 'react';
+import { useEffect, useState } from 'react';
 import { formatNumberWithSpaces } from '@/src/helpers/formatNumberWithSpaces';
+import Image from "next/image";
 
 interface Props {
     product: productType;
+    institutionId: number | null;
 }
 
-const RestaurantCart = ({ product }: Props) => {
+const RestaurantCart = ({ product, institutionId }: Props) => {
     const dispatch = useDispatch();
 
     const [dialogOpen, setDialogOpen] = useState(false);
-    const [selectedOptions, setSelectedOptions] = useState<Record<number, number>>({}); // optionId -> itemId
+    const [selectedOptions, setSelectedOptions] = useState<Record<number, number>>({});
     const cart = useSelector((state: RootState) => state.cart);
     const hasOptions = product.options && product.options.length > 0;
 
@@ -48,9 +50,19 @@ const RestaurantCart = ({ product }: Props) => {
 
     const quantity = cartItem?.quantity || 0;
 
+    const calculateFinalPrice = (selectedIds: number[]) => {
+        const selectedItems = product.options?.flatMap((opt) =>
+            opt.items.filter((i) => selectedIds.includes(i.id))
+        ) || [];
+        const totalAddingPrice = selectedItems.reduce((sum, item) => sum + item.adding_price, 0);
+        return product.price == 0 ? product.price + totalAddingPrice : product.price_display;
+    };
+
     const handleAdd = () => {
+        const selectedOptionIds = Object.values(selectedOptions || {});
+        const finalPrice = calculateFinalPrice(selectedOptionIds);
+
         if (hasOptions) {
-            const selectedOptionIds = Object.values(selectedOptions || {});
             const existsInCart = cart.items.find(
                 (item) =>
                     item.id === product.id &&
@@ -63,13 +75,14 @@ const RestaurantCart = ({ product }: Props) => {
                         id: product.id,
                         name: product.name_ru,
                         image: product.image,
-                        price: product.price_display,
+                        price: finalPrice,
                         options: selectedOptionIds,
-                        quantity: existsInCart.quantity,
+                        quantity: quantity,
+                        institutionId,
                     })
                 );
             } else {
-                setDialogOpen(true); // open dialog only on first add
+                setDialogOpen(true);
             }
         } else {
             dispatch(
@@ -77,9 +90,10 @@ const RestaurantCart = ({ product }: Props) => {
                     id: product.id,
                     name: product.name_ru,
                     image: product.image,
-                    price: product.price_display,
+                    price: finalPrice,
                     options: [],
                     quantity: quantity,
+                    institutionId,
                 })
             );
         }
@@ -87,14 +101,17 @@ const RestaurantCart = ({ product }: Props) => {
 
     const confirmOptionSelection = () => {
         const selectedOptionItemIds = Object.values(selectedOptions);
+        const finalPrice = calculateFinalPrice(selectedOptionItemIds);
+
         dispatch(
             incrementQuantity({
                 id: product.id,
                 name: product.name_ru,
                 image: product.image,
-                price: product.price_display,
+                price: finalPrice,
                 options: selectedOptionItemIds,
                 quantity: quantity,
+                institutionId,
             })
         );
         setDialogOpen(false);
@@ -115,20 +132,23 @@ const RestaurantCart = ({ product }: Props) => {
 
     return (
         <>
-            <Card sx={{ borderRadius: 4 }}>
-                <CardContent sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2 }}>
-                    <img
-                        src={product.image}
-                        alt={product.name_ru}
-                        width={300}
-                        height={300}
-                        style={{ borderRadius: 16 }}
-                    />
-                    <Box width="100%" textAlign="left">
-                        <Typography variant="h5" fontWeight="bold">
-                            {formatNumberWithSpaces(product.price_display)} sum
-                        </Typography>
-                        <Typography variant="body1">{product.name_ru}</Typography>
+            <Card sx={{ borderRadius: '24px' }}>
+                <CardContent sx={{ display: 'flex', flexDirection: 'column', gap: 2, justifyContent: 'space-between', height: '100%' }}>
+                    <Box>
+                        <Box sx={{ width: '100%', height: '250px', position: 'relative' }}>
+                            <Image
+                                src={product.image}
+                                alt={product.name_ru}
+                                fill
+                                style={{ borderRadius: '16px', objectFit: 'cover' }}
+                            />
+                        </Box>
+                        <Box width="100%" textAlign="left">
+                            <Typography variant="h5" fontWeight="bold">
+                                {formatNumberWithSpaces(product.price_display)} sum
+                            </Typography>
+                            <Typography variant="body1">{product.name_ru}</Typography>
+                        </Box>
                     </Box>
 
                     {quantity === 0 ? (
@@ -136,12 +156,23 @@ const RestaurantCart = ({ product }: Props) => {
                             variant="outlined"
                             startIcon={<Plus />}
                             onClick={handleAdd}
-                            sx={{ borderRadius: 4 }}
+                            fullWidth
+                            sx={{ borderRadius: '16px' }}
                         >
-                            Add
+                            Добавить
                         </Button>
                     ) : (
-                        <Box display="flex" alignItems="center" gap={2}>
+                        <Box
+                            sx={{
+                                width: '100%',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                gap: 2,
+                                border: '1px solid #19AF51',
+                                borderRadius: '16px',
+                            }}
+                        >
                             <IconButton
                                 color="primary"
                                 onClick={() =>
@@ -156,10 +187,7 @@ const RestaurantCart = ({ product }: Props) => {
                                 <Minus />
                             </IconButton>
                             <Typography fontWeight="bold">{quantity}</Typography>
-                            <IconButton
-                                color="primary"
-                                onClick={handleAdd}
-                            >
+                            <IconButton color="primary" onClick={handleAdd}>
                                 <Plus />
                             </IconButton>
                         </Box>
@@ -188,7 +216,7 @@ const RestaurantCart = ({ product }: Props) => {
                                         key={item.id}
                                         value={item.id}
                                         control={<Radio />}
-                                        label={`${item.title_ru} (+${formatNumberWithSpaces(item.adding_price)} sum)`}
+                                        label={`${item.title_ru} (${formatNumberWithSpaces(item.adding_price)} sum)`}
                                     />
                                 ))}
                             </RadioGroup>
@@ -197,7 +225,13 @@ const RestaurantCart = ({ product }: Props) => {
                 </DialogContent>
                 <DialogActions>
                     <Button onClick={() => setDialogOpen(false)}>Отмена</Button>
-                    <Button onClick={confirmOptionSelection} variant="contained">
+                    <Button
+                        onClick={confirmOptionSelection}
+                        variant="contained"
+                        disabled={
+                            Object.keys(selectedOptions).length !== (product.options?.length || 0)
+                        }
+                    >
                         Добавить
                     </Button>
                 </DialogActions>

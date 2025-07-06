@@ -14,7 +14,7 @@ import {
 	Add as Plus,
 	Remove as Minus,
 } from '@mui/icons-material';
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { RootState } from '@/src/lib/store/store';
 import {
@@ -22,17 +22,29 @@ import {
 	decrementQuantity,
 	clearCart,
 } from '@/src/lib/store/features/CartSlice';
-import {formatNumberWithSpaces} from "@/src/helpers/formatNumberWithSpaces";
-import {IoMdTrash} from "react-icons/io";
-import {CartItem} from "@/src/types";
+import { formatNumberWithSpaces } from "@/src/helpers/formatNumberWithSpaces";
+import { IoMdTrash } from "react-icons/io";
+import { CartItem, userType } from "@/src/types";
+import { useRouter } from "next/navigation";
 
-const BusketDropdown = () => {
-	const cart = useSelector((state: RootState) => state.cart.items);
+interface IBusketDropdown {
+	user: userType | undefined;
+	openLogInDialog: () => void
+}
+
+const BusketDropdown = ({ user, openLogInDialog }: IBusketDropdown) => {
+	const { items: cart, institutionId } = useSelector((state: RootState) => state.cart);
 	const dispatch = useDispatch();
+	const router = useRouter();
 
 	const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
-	const open = Boolean(anchorEl);
+	const [mounted, setMounted] = useState(false);
 
+	useEffect(() => {
+		setMounted(true);
+	}, []);
+
+	const open = Boolean(anchorEl);
 	const totalPrice = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
 	const handleClick = (event: React.MouseEvent<HTMLElement>) => {
@@ -46,8 +58,11 @@ const BusketDropdown = () => {
 	};
 
 	const handleIncrement = (item: CartItem) => {
-		dispatch(incrementQuantity(item));
+		dispatch(incrementQuantity({ institutionId, ...item }));
 	};
+
+	if (!mounted) return null;
+
 	return (
 		<>
 			<Button
@@ -56,7 +71,7 @@ const BusketDropdown = () => {
 				startIcon={<ShoppingBasket />}
 				sx={{ borderRadius: '20px', px: 3, height: '60px' }}
 			>
-				{totalPrice.toLocaleString()} sum
+				{totalPrice.toLocaleString()} сум
 			</Button>
 
 			<Menu anchorEl={anchorEl} open={open} onClose={handleClose} sx={{ mt: 1 }}>
@@ -70,7 +85,7 @@ const BusketDropdown = () => {
 
 					<Divider sx={{ my: 1 }} />
 
-					{cart && cart.map((item) => (
+					{cart.map((item) => (
 						<Box
 							key={item.id}
 							display="flex"
@@ -110,18 +125,29 @@ const BusketDropdown = () => {
 						</Box>
 					))}
 
-					<Divider sx={{ my: 2 }} />
-
 					<Button
 						fullWidth
 						variant="contained"
 						color="success"
 						sx={{ borderRadius: '16px', py: 1.5, fontWeight: 'bold' }}
+						onClick={() => {
+							if(user?.phone_number) {
+								router.push('/cart')
+							} else {
+								openLogInDialog()
+							}
+						}}
 					>
-						<Box display="flex" justifyContent="space-between" width="100%">
-							<span>Next</span>
-							<span>{totalPrice} sum</span>
-						</Box>
+						{user?.phone_number ? (
+							<Box display="flex" justifyContent="space-between" width="100%">
+								<span>Продолжить</span>
+								<span>{totalPrice} sum</span>
+							</Box>
+						) : (
+							<Box display="flex" justifyContent="center" width="100%" sx={{cursor: 'pointer'}}>
+								<span>Войдите</span>
+							</Box>
+						)}
 					</Button>
 				</Box>
 			</Menu>
