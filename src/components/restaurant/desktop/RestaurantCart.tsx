@@ -78,7 +78,7 @@ const RestaurantCart = ({ product, institutionId }: Props) => {
                         price: finalPrice,
                         options: selectedOptionIds,
                         quantity: quantity,
-                        institutionId,
+                        institutionId: institutionId ?? 0,
                     })
                 );
             } else {
@@ -93,7 +93,7 @@ const RestaurantCart = ({ product, institutionId }: Props) => {
                     price: finalPrice,
                     options: [],
                     quantity: quantity,
-                    institutionId,
+                    institutionId: institutionId ?? 0,
                 })
             );
         }
@@ -111,7 +111,7 @@ const RestaurantCart = ({ product, institutionId }: Props) => {
                 price: finalPrice,
                 options: selectedOptionItemIds,
                 quantity: quantity,
-                institutionId,
+                institutionId: institutionId ?? 0,
             })
         );
         setDialogOpen(false);

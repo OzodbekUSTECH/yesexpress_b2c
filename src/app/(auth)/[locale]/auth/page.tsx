@@ -1,15 +1,15 @@
 'use client';
-
+import Image from 'next/image'
 
 const Page = () => {
 	return (
 		<>
 			{/* Background image */}
 			<div className="absolute inset-0 -z-10">
-				<img
+				<Image
+					fill
 					src="/auth-bg.jpg"
 					alt="auth-bg"
-					className="object-cover w-screen h-screen"
 				/>
 			</div>
 

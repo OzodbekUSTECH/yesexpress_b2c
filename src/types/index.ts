@@ -206,3 +206,101 @@ export type promoType = {
 export type promoError = {
 	promo_code: string[]
 }
+
+export type itemGroupItemType = {
+	"id": number,
+	"product": number,
+	"product_obj": {
+		"id": number,
+		"name_ru": string,
+		"name_uz": string,
+		"name_en": string,
+		"image": string
+	},
+	"count": number,
+	"options": any,
+	"amount": number,
+	"total_sum": number,
+	"product_name_ru": string,
+	"product_name_uz": string,
+	"product_name_en": string
+}
+
+export type itemGroupType = {
+	"institution": number,
+	"institution_name": string,
+	"institution_logo": string,
+	"institution_address": {
+		"id": number,
+		"longitude": string,
+		"latitude": string
+	},
+	"institution_branch": 61,
+	"institution_branch_name": string,
+	"items": itemGroupItemType[],
+	"products_sum": number,
+	"delivering_sum": number,
+	"total_sum": number,
+	"created_at": string,
+	"updated_at": string
+}
+
+export type orderProductType = {
+	"id": number,
+	"name_ru": string,
+	"name_uz": string,
+	"name_en": string,
+	"image": string,
+	"count": number,
+	"amount": number,
+	"total": number,
+	"options": any
+}
+
+export type orderType = {
+	"id": number,
+	"note": string,
+	"item_groups": itemGroupType[],
+	"products": orderProductType[],
+	"institution": {
+		"name": string,
+		"logo": string,
+		"min_delivery_time": number,
+		"max_delivery_time": number,
+		"branch": {
+			"name": string,
+			"is_open": true,
+			"phone_number": string,
+			"start_time":string,
+			"end_time": string,
+			"address": {
+				"street": string,
+				"reference_point": string,
+				"latitude": string,
+				"longitude": string
+			}
+		}
+	},
+	"payment_method": "cash" | "payme",
+	"customer": number,
+	"status": string,
+	"is_paid": boolean,
+	"address": number,
+	"created_at": "2025-07-06T21:59:24.578380+05:00",
+	"updated_at": "2025-07-06T21:59:59.988754+05:00",
+	"discount_sum": 0,
+	"products_sum": number,
+	"delivering_sum": number,
+	"total_sum": number,
+	"preparing_time": number,
+	"courier": number,
+	"address_coordinates": addressType,
+	"operator": string,
+	"delivery_time": null,
+	"payment": null,
+	"card": null,
+	"institution_feedback": null,
+	"delivery_feedback": null,
+	"package_amount": number,
+	"package_quantity": number
+}

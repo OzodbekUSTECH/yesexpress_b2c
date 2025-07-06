@@ -9,6 +9,7 @@ import {
 import { Minus, Plus } from "lucide-react";
 import { ExpandableText } from "@/src/components/ui/expandable-text";
 import {products} from "@/src/types";
+import Image from 'next/image'
 
 
 interface Props {
@@ -33,8 +34,8 @@ const RestaurantCartMobile = ({product}: Props) => {
           <div className="flex flex-col gap-6 p-4 overflow-y-scroll">
             <DrawerHeader className="p-0">
               <div className="w-[40%] shrink-0">
-                <img
-                    className={'h-full w-full'}
+                <Image
+                    fill
                   src={product.img}
                   alt="product-cart-img"
                 />

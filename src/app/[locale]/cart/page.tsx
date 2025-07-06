@@ -36,9 +36,10 @@ import {useGetDeliveryPriceQuery, useGetInstitutionDetailQuery} from "@/src/lib/
 import {getTokenFromLocalStorage} from "@/src/helpers/getTokenFromLocalStorage";
 import Swal from 'sweetalert2'
 import AddCardDialog from "@/src/components/payment-cards/AddCardDialog";
+import {useRouter} from "next/navigation";
 
 
-const cart = () => {
+const Cart = () => {
 	const {items:cart , institutionId} = useSelector((state: RootState) => state.cart);
 	const {data: addresses} = useGetUserAddressesQuery()
 	const {data: cards} = useGetUserCardsQuery()
@@ -47,6 +48,7 @@ const cart = () => {
 	const selectedAddress = addresses?.find(item => item.is_current)
 	const {data: institution} = useGetInstitutionDetailQuery(institutionId)
 	const {data: delivery} = useGetDeliveryPriceQuery({institution: institutionId, address: selectedAddress?.id})
+	const router = useRouter()
 
 	const [getPromoInfo] = useGetPromocodeInfoMutation()
 	const [promoDialogOpen, setPromoDialogOpen] = useState(false);
@@ -75,7 +77,7 @@ const cart = () => {
 		totalPrice -= promocode.sum;
 	}
 
-	let priceWithDelivery = totalPrice + delivery?.price;
+	const priceWithDelivery = totalPrice + delivery?.price;
 
 	const handleDecrement = (item: CartItem) => {
 		dispatch(decrementQuantity({ id: item.id, options: item.options }));
@@ -110,17 +112,17 @@ const cart = () => {
 					"items":items
 				}
 			],
-			"payment_method": "cash",
+			"payment_method": pamentType !== 'cash' ? 'payme' : 'cash',
 			"address": selectedAddress?.id,
 			"address_coordinates": selectedAddress,
 			"payment": {
 				"payment_type": "INCOME",
-				"payment_method": "cash",
+				"payment_method": pamentType !== 'cash' ? 'payme' : 'cash',
 				"amount": priceWithDelivery,
 			},
-			"card": null,
+			"card": pamentType !== 'cash' ? pamentType.id : null,
 			"package_amount": institution?.package_amount,
-			"package_quantity": 1,
+			"package_quantity": packageQuantity,
 			promocode: promoInput
 		}
 
@@ -132,6 +134,13 @@ const cart = () => {
 			},
 			body: JSON.stringify(order)
 		})
+		const data = await res.json();
+
+		console.log(data)
+		if (res.status === 200 || res.status === 201) {
+			router.push(`/order/${data.id}/`)
+			dispatch(clearCart())
+		}
 	}
 
 	const handlePaymentChange = (type: {id:number, card:string} | 'cash') => {
@@ -469,4 +478,4 @@ const cart = () => {
 };
 
 
-export default cart;
+export default Cart;

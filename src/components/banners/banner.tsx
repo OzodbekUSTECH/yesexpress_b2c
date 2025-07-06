@@ -3,6 +3,7 @@
 import { useLocale } from 'next-intl';
 
 import { bannerType } from '@/src/types';
+import Image from 'next/image'
 
 interface BannerProps {
 	banner: bannerType;
@@ -16,7 +17,7 @@ const Banner = ({ banner }: BannerProps) => {
 	else if (locale === 'uz') imageSrc = banner.img_uz;
 
 	return (
-		<img
+		<Image
 			src={imageSrc}
 			alt={`banner-${locale}`}
 			width={1200}

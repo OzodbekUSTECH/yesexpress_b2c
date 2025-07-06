@@ -8,6 +8,7 @@ import Stories from 'stories-react';
 import 'stories-react/dist/index.css';
 import {IconButton} from "@mui/material";
 import { MdClose } from "react-icons/md";
+import Image from 'next/image'
 
 interface StoriesBarProps {
 	stories: story[];
@@ -46,10 +47,11 @@ const StoriesBar = ({ stories }: StoriesBarProps) => {
 							className="relative w-16 h-16 rounded-full border-3"
 							style={{ borderColor: '#53B14D' }}
 						>
-							<img
+							<Image
 								src={getImageByLocale(story)}
 								alt={story.title}
-								className="rounded-full object-cover w-full h-full"
+								fill
+								style={{borderRadius:"100%", objectFit:'cover', width:'100%', height:'100%'}}
 								sizes="64px"
 							/>
 						</div>

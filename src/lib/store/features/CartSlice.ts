@@ -11,7 +11,7 @@ type CartItem = {
 
 interface CartState {
 	items: CartItem[];
-	institutionId: number | null
+	institutionId: number
 }
 
 const initialState: CartState = {

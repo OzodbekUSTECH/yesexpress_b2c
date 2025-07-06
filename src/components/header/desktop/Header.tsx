@@ -12,6 +12,7 @@ import { useSelector } from "react-redux";
 import { RootState } from "@/src/lib/store/store";
 import {Dialog, DialogContent, DialogTitle} from "@mui/material";
 import LogInForm from "@/src/components/authorization/LogInForm";
+import Image from 'next/image'
 
 const Header = () => {
 	const [isScrolled, setIsScrolled] = useState(false);
@@ -30,13 +31,17 @@ const Header = () => {
 		return () => window.removeEventListener("scroll", handleScroll);
 	}, []);
 
+	useEffect(() => {
+		setOpen(false)
+	}, [user.phone_number]);
+
 	if (!mounted) return null;
 
 	return (
 		<header className={`header-wrapper ${isScrolled ? "shadow-md outline-none" : "shadow-none"}`}>
 			<div className="flex items-center gap-5 grow">
 				<Link href="/">
-					<img width={70} height={70} src="/logo.png" alt="header-logo" />
+					<Image width={70} height={70} src="/logo.png" alt="header-logo" />
 				</Link>
 				<SearchForRestaurants />
 				<AddressDropDown />
