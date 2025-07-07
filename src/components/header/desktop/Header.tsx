@@ -39,7 +39,7 @@ const Header = () => {
 
 	return (
 		<header className={`header-wrapper ${isScrolled ? "shadow-md outline-none" : "shadow-none"}`}>
-			<div className="flex items-center gap-5 grow">
+			<div className="flex items-center gap-5 grow max-xl:gap-1">
 				<Link href="/">
 					<Image width={70} height={70} src="/logo.png" alt="header-logo" />
 				</Link>

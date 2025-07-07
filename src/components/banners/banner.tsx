@@ -21,8 +21,8 @@ const Banner = ({ banner }: BannerProps) => {
 			src={imageSrc}
 			alt={`banner-${locale}`}
 			width={1200}
-			height={500}
-			style={{height: '200px', width:'auto', borderRadius: '10px' }}
+			height={200}
+			className={'w-auto rounded-xl'}
 		/>
 	);
 };

@@ -69,10 +69,21 @@ const BusketDropdown = ({ user, openLogInDialog }: IBusketDropdown) => {
 				onClick={handleClick}
 				variant="contained"
 				startIcon={<ShoppingBasket />}
-				sx={{ borderRadius: '20px', px: 3, height: '60px' }}
+				sx={{
+					borderRadius: '20px',
+					px: 3,
+					height: '60px',
+					display: { xs: 'none', lg: 'flex' } // ✅ Only visible on lg+
+				}}
 			>
 				{totalPrice.toLocaleString()} сум
 			</Button>
+			<IconButton
+				onClick={handleClick}
+				sx={{display: {lg: 'none'}}}
+			>
+				<ShoppingBasket />
+			</IconButton>
 
 			<Menu anchorEl={anchorEl} open={open} onClose={handleClose} sx={{ mt: 1 }}>
 				<Box sx={{ width: 400, px: 2, py: 2 }}>

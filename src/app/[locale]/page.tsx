@@ -12,6 +12,7 @@ import InstitutionsSection from "@/src/components/home/InstitutionsSection";
 export const metadata: Metadata = {
 	title: "Yes Express!",
 	description: "Закажите еду быстро и вкусно!",
+
 };
 
 
@@ -47,10 +48,9 @@ export default async function Home() {
 	return (
 		<Suspense fallback={null}>
 			<main className="mt-30">
-				<div className="container mx-auto px-8 space-y-4">
+				<div className="container mx-auto px-8 space-y-4 max-md:px-2">
 					<StoryBar stories={stories}/>
 					<BannerSlider banners={banners.results}/>
-					<h2 className="home-title">Предложения: </h2>
 					<Slider institutions={institutions.results}/>
 					<InstitutionsSection/>
 				</div>

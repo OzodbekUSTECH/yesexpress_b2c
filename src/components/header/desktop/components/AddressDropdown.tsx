@@ -33,8 +33,8 @@ const AddressDropDown = () => {
 			<DropdownMenuTrigger
 				className="dropdown-menu-trigger-green border-none"
 			>
-				<MapPinned width={30} height={30} className="shrink-0" color="white" />
-				<span className="text-white truncate select-none">
+				<MapPinned className="shrink-0 w-[30px] h-[30px] max-xl:w-[20px] max-xl:h-[20px]" color="white" />
+				<span className="text-white truncate select-none max-xl:hidden">
 				  {selectedAddress?.name || 'Добавьте адрес доставки'}
 				</span>
 				<ChevronDown color="white" />

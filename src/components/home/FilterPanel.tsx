@@ -36,7 +36,7 @@ export default function FilterPanel({ activeCategory, setActiveCategory, categor
 	}, []);
 
 	return (
-		<div className="my-8">
+		<div className="my-8 md:my-4">
 			<h3 className="flex items-center gap-2 text-black mb-4 max-sm:hidden">
 				<ArrowUpNarrowWide size={35} />
 				<span className="home-title">Sorting</span>
@@ -49,9 +49,15 @@ export default function FilterPanel({ activeCategory, setActiveCategory, categor
 						onClick={() => toggleFilter(option.id)}
 						className="filter-item"
 					>
-						<Image src={option.image} width={64} height={64} alt="icon" />
+						<Image
+							src={option.image}
+							width={64}
+							height={64}
+							alt="icon"
+							className="w-16 h-16 sm:w-14 sm:h-14 max-sm:w-10 max-sm:h-10"
+						/>
 						<span
-							className={`text-lg rounded-xl py-1 px-3 ${
+							className={`text-lg sm:text-base max-sm:text-sm rounded-xl py-1 px-3 max-sm:px-2 max-sm:py-0.5 ${
 								activeCategory === option.id
 									? "bg-[#54B24E] text-white"
 									: "bg-white"

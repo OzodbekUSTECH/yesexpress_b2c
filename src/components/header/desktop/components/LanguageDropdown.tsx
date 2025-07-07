@@ -35,7 +35,7 @@ const LanguageDropdown = () => {
       <DropdownMenu>
         <DropdownMenuTrigger className="flex flex-col items-center gap-0.5 cursor-pointer px-2 py-3 rounded-2xl hover:bg-gray-100 transition-all duration-200">
           <Globe />
-          <span>Language</span>
+          <span className={'max-xl:hidden'}>Language</span>
         </DropdownMenuTrigger>
         <DropdownMenuContent className="rounded-xl py-2">
           <DropdownMenuGroup>

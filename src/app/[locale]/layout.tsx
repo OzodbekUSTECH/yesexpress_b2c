@@ -7,6 +7,7 @@ import { getLocale, getMessages } from 'next-intl/server';
 import Providers from './providers';
 import Header from "@/src/components/header/desktop/Header";
 import { Toaster } from "react-hot-toast";
+import Head from "next/head";
 
 export const metadata: Metadata = {
 	title: 'Yes Express!',
@@ -34,6 +35,9 @@ export default async function RootLayout({ children }: Props) {
 
 	return (
 		<html lang={locale}>
+		<Head>
+			<link rel="icon" href="/favicon.ico" />
+		</Head>
 		<body >
 		<Providers locale={locale} messages={messages}>
 			<Toaster />

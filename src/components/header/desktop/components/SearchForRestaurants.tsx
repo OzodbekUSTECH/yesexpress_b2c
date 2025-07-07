@@ -2,7 +2,7 @@ import { Search } from "lucide-react";
 
 const SearchForRestaurants = () => {
   return (
-    <div className="ml-5 border-2 border-green-600 rounded-2xl grow shrink basis-[430px] max-w-[430px] overflow-hidden">
+    <div className="ml-5 border-2 border-green-600 rounded-2xl grow shrink basis-[430px] max-w-[430px] overflow-hidden max-xl:hidden">
       <form className="flex w-full" action="#">
         <div className="flex items-center gap-3 p-3 w-full">
           <Search color="green" />

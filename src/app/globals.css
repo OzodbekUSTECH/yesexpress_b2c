@@ -191,11 +191,11 @@ html {
 
 /* =========================== Home Page - Restaurants =========================== */
 .home-title {
-  @apply text-3xl font-bold select-none;
+  @apply text-3xl font-bold select-none max-md:text-xl;
 }
 
 .home-restaurants {
-  @apply grid grid-cols-[repeat(3,1fr)] max-laptop-l:grid-rows-[repeat(3,1fr)] gap-y-[16px] gap-x-[16px] laptop-l:grid-cols-[repeat(4,1fr)] laptop-l:grid-rows-[repeat(4,1fr)];
+  @apply grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4;
 }
 
 .food-img-overlay {
@@ -221,11 +221,11 @@ html {
 
 /*  =========================== Filter-Panel =========================== */
 .filter-items {
-  @apply flex items-center justify-between gap-2 rounded-2xl w-full px-2 py-2 relative overflow-x-scroll max-sm:overflow-x-scroll;
+  @apply flex items-center justify-between gap-2 rounded-2xl w-full px-2 py-2 relative overflow-x-scroll max-sm:overflow-x-scroll max-md:gap-0 max-md:justify-start;
 }
 
 .filter-item {
-  @apply whitespace-nowrap rounded-full py-2 px-4 text-sm border-none ring-0 flex flex-col justify-center items-center gap-1;
+  @apply whitespace-nowrap rounded-full py-2 px-4 text-sm border-none ring-0 flex flex-col justify-center items-center gap-1 max-md:py-1 max-md:px-2;
 }
 
 /* =========================== Sidebar =========================== */
@@ -247,7 +247,7 @@ html {
 
 /* =========================== Dropdown-menu =========================== */
 .dropdown-menu-trigger-green {
-  @apply flex gap-2 items-center p-3 bg-green-600 opacity-90 hover:opacity-100 transition-opacity duration-200 rounded-2xl border-2 border-green-600;
+  @apply flex gap-2 items-center p-3 bg-green-600 opacity-90 hover:opacity-100 transition-opacity duration-200 rounded-2xl border-2 border-green-600 max-xl:p-2;
 }
 
 .dropdown-menu-label {

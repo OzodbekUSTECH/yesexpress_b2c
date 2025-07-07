@@ -1,10 +1,11 @@
-// src/components/banners/BannerSlider.tsx
 'use client';
 
 import { bannerType } from '@/src/types';
 import dynamic from 'next/dynamic';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import 'swiper/css';
+import 'swiper/css/autoplay';
+import { Autoplay } from 'swiper/modules';
 
 // Dynamically import Banner (a Server Component)
 const Banner = dynamic(() => import('./banner'), {
@@ -19,12 +20,27 @@ interface BannerSliderProps {
 const BannerSlider = ({ banners }: BannerSliderProps) => {
 	return (
 		<Swiper
-			spaceBetween={20}
-			slidesPerView={3}
+			modules={[Autoplay]}
+			spaceBetween={16}
+			loop
 			autoplay={{
-				delay: 10,
+				delay: 3000,
+				disableOnInteraction: false,
 			}}
-			loop={true}
+			breakpoints={{
+				0: {
+					slidesPerView: 1,
+				},
+				600: {
+					slidesPerView: 2,
+				},
+				900: {
+					slidesPerView: 3,
+				},
+				1200: {
+					slidesPerView: 4,
+				},
+			}}
 		>
 			{banners.map((banner) => (
 				<SwiperSlide key={banner.title_ru}>

@@ -42,8 +42,8 @@ const ProfileDropdown = ({openLogInDialog}: {openLogInDialog: () => void}) => {
 	return (
 		<DropdownMenuOverlay>
 			<DropdownMenuTrigger asChild>
-				<button className="bg-green-600 rounded-full p-2 cursor-pointer">
-					<UserPen color="white" height={40} width={40} />
+				<button className="bg-green-600 rounded-full p-2 cursor-pointer max-xl:p-1">
+					<UserPen color="white" className={'w-[40px] h-[40px] max-xl:w-[25px] max-xl:h-[25px]'} />
 				</button>
 			</DropdownMenuTrigger>
 
