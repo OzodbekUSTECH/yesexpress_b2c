@@ -278,7 +278,7 @@ const Cart = () => {
 									width="100%"
 									py={1}
 								>
-									<GiPaperBagOpen size={54} style={{ width: {xs: 56, lg: 96}, height: {xs: 56, lg: 96}, marginRight:'16px', borderRadius:'16px' }} />
+									<GiPaperBagOpen size={54} style={{ width: 96, height: 96, marginRight:'16px', borderRadius:'16px' }} />
 									<Box flexGrow={1}>
 										<Typography noWrap fontWeight={500}>
 											Пакет

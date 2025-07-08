@@ -135,13 +135,13 @@ const Order = () => {
 					/>
 					<CardContent>
 						<Typography fontSize={18} fontWeight={'500'}>
-							Cтатус: {statuses[order.status]}
+							Cтатус: {statuses[order.status as keyof typeof statuses] ?? 'Неизвестно'}
 						</Typography>
 						<Typography fontSize={18} fontWeight={'500'}>
 							Время доставки: {order?.institution?.min_delivery_time} - {order?.institution?.max_delivery_time} мин
 						</Typography>
 						<Typography fontSize={18} fontWeight={'500'}>
-							Cпособ оплаты: {paymet_methods[order.payment_method]}
+							Способ оплаты: {paymet_methods[order.payment_method as keyof typeof paymet_methods] ?? 'Неизвестно'}
 						</Typography>
 						<Typography fontSize={18} fontWeight={'500'}>
 							Cумма оплаты: {order.total_sum} сум
