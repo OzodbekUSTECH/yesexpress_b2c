@@ -246,7 +246,7 @@ const Cart = () => {
 										sx={{ width: {xs: 56, lg: 96}, height: {xs: 56, lg: 96}, mr: {xs: 1, lg: 2}, borderRadius:'16px' }}
 									/>
 									<Box flexGrow={1}>
-										<Typography flexWrap maxWidth={'50%'} fontWeight={500}>
+										<Typography sx={{ maxWidth: '50%', fontWeight: 500 }}>
 											{item.name}
 										</Typography>
 										<Typography variant="body2" color="text.secondary">
