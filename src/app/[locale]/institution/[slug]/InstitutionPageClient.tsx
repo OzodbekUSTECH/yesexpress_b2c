@@ -17,7 +17,7 @@ interface Props {
 export default function InstitutionPageClient({
 												  institution,
 												  categories,
-												  productsByCategory
+												  productsByCategory,
 											  }: Props) {
 	const sidebarRef = useRef<HTMLDivElement | null>(null);
 	const sectionRefs = useRef<Record<string, HTMLElement | null>>({});
@@ -33,7 +33,6 @@ export default function InstitutionPageClient({
 	// IntersectionObserver logic
 	useEffect(() => {
 		const handleScroll = () => {
-
 			let closestSectionId: number | null = null;
 			let minDistance = Number.POSITIVE_INFINITY;
 
@@ -41,7 +40,7 @@ export default function InstitutionPageClient({
 				if (!el) return;
 
 				const rect = el.getBoundingClientRect();
-				const offset = Math.abs(rect.top - 120); // 120px from top, adjust based on your layout
+				const offset = Math.abs(rect.top - 120);
 
 				if (offset < minDistance) {
 					minDistance = offset;
@@ -55,17 +54,40 @@ export default function InstitutionPageClient({
 		};
 
 		window.addEventListener("scroll", handleScroll, { passive: true });
-		handleScroll(); // Initial check
+		handleScroll();
 
 		return () => window.removeEventListener("scroll", handleScroll);
 	}, [activeCategory]);
 
-
 	return (
 		<div className="bg-gray-100 h-full">
-			<div className="lg:container mx-auto lg:pt-30 px-5 pt-8 flex gap-20">
-				<aside className="w-55 relative" ref={sidebarRef}>
-					<div className="fixed w-55">
+			{/* Mobile Category Selector */}
+			<div className="lg:hidden fixed top-[72px] left-0 right-0 z-30 bg-white shadow-md px-4 py-2">
+				<div className="flex gap-2 overflow-x-auto scrollbar-none">
+					{categories.map(({ id, name_ru }) => (
+						<button
+							key={id}
+							onClick={() => scrollToCategory(id)}
+							className={`
+								flex-shrink-0 px-4 py-2 rounded-full border 
+								text-sm font-medium transition
+								${activeCategory === id
+								? "bg-green-600 text-white"
+								: "bg-white text-green-600 border-green-600"
+							}
+							`}
+						>
+							{name_ru}
+						</button>
+					))}
+				</div>
+			</div>
+
+			{/* Main Layout */}
+			<div className="lg:container mx-auto lg:pt-30 px-5 pt-[72px] flex gap-20">
+				{/* Sidebar (only on desktop) */}
+				<aside className="w-55 relative hidden lg:block" ref={sidebarRef}>
+					<div className="fixed  w-55">
 						<Link className="restaurant-back-button" href={"/"}>
 							<ArrowLeft size={20} className="cursor-pointer rounded-full" />
 							<span className="font-medium">All restaurants</span>
@@ -92,6 +114,7 @@ export default function InstitutionPageClient({
 					</div>
 				</aside>
 
+				{/* Main Content */}
 				<div className="grow pb-10">
 					{/* Header Image */}
 					<div className="relative group lg:h-[380px] h-[300px] w-full rounded-3xl overflow-hidden">
@@ -123,14 +146,24 @@ export default function InstitutionPageClient({
 							ref={(el) => {
 								sectionRefs.current[id] = el;
 							}}
-							className="mt-5 space-y-5 mb-10 scroll-mt-[120px]" // <- this helps align scroll
+							className="mt-5 space-y-5 mb-10 scroll-mt-[120px]"
 						>
 							<h2 className="text-4xl font-bold">{name_ru}</h2>
-							<div className="mt-4 grid grid-cols-1 mobile-l:grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-y-[16px] gap-x-[16px]">
+							<div
+								className="
+								  mt-4 grid gap-y-[16px] gap-x-[16px]
+								  max-md:gap-y-[8px]
+								  max-md:gap-x-[8px]
+								  grid-cols-4
+								  max-lg:grid-cols-3
+								  max-md:grid-cols-2
+								"
+							>
 								{productsByCategory?.[id]?.product_set.map((prod: productType) => (
 									<RestaurantCart product={prod} key={prod.id} institutionId={institution.id} />
 								))}
 							</div>
+
 						</div>
 					))}
 				</div>

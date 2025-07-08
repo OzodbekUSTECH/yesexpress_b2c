@@ -214,8 +214,8 @@ export type addressType = {
 	street: string,
 	flat_number: number,
 	floor: number,
-	longitude: string,
-	latitude: string,
+	longitude: string | number,
+	latitude: string | number,
 	is_current: boolean,
 	reference_point: string
 }

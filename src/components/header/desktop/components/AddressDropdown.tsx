@@ -14,12 +14,14 @@ import {
 import { DropdownMenu } from "@radix-ui/react-dropdown-menu";
 import {useGetUserAddressesQuery, useUpdateUserAddressMutation} from "@/src/lib/store/slices/UserSlice";
 import {MdOutlineLocationOn} from "react-icons/md";
-import Link from 'next/link';
+import AddAddressDialog from "@/src/components/address/AddAdressDialog";
+import {useState} from "react";
 
 const AddressDropDown = () => {
 
 	const {data: addresses} = useGetUserAddressesQuery()
 	const [updateAddress] = useUpdateUserAddressMutation()
+	const [open, setOpen] = useState(false);
 
 	const selectedAddress = addresses?.find(item => item.is_current)
 
@@ -40,17 +42,15 @@ const AddressDropDown = () => {
 				<ChevronDown color="white" />
 			</DropdownMenuTrigger>
 			<DropdownMenuContent className="p-2 rounded-3xl ">
-				<DropdownMenuLabel >
-					<Link href={'/location/'} className="dropdown-menu-label !w-full">
-						<div className="flex gap-2 grow">
-							<MapPin color="green" width={30} height={30} />
-							<span className="text-xl">Добавить новый адрес</span>
-						</div>
-						<div className="flex gap-2">
-							<div className="border-r border-r-gray-500"></div>
-							<ArrowRight width={20} height={20} />
-						</div>
-					</Link>
+				<DropdownMenuLabel className={'dropdown-menu-label !w-full'} onClick={() => setOpen(true)} >
+					<div className="flex gap-2 grow">
+						<MapPin color="green" width={30} height={30} />
+						<span className="text-xl">Добавить новый адрес</span>
+					</div>
+					<div className="flex gap-2">
+						<div className="border-r border-r-gray-500"></div>
+						<ArrowRight width={20} height={20} />
+					</div>
 				</DropdownMenuLabel>
 				<DropdownMenuSeparator />
 				{addresses?.map((addr, index) => (
@@ -67,6 +67,7 @@ const AddressDropDown = () => {
 					</DropdownMenuItem>
 				))}
 			</DropdownMenuContent>
+			<AddAddressDialog open={open} close={() => setOpen(false)} />
 		</DropdownMenu>
 	);
 };

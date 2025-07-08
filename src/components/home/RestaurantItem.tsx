@@ -33,12 +33,12 @@ const RestaurantItem = ({ institution }: IProps) => {
 					<h5 className="font-medium">{institution?.name}</h5>
 					<div className="flex items-center gap-2">
 						<Star size={16} fill="black" />
-						<span className="text-sm">4.7</span>
+						<span className="text-sm">{institution?.rating}</span>
 					</div>
 				</div>
 				<div className="flex items-center gap-1">
 					<CarFront size={20} />
-					<span className="text-sm">15 - 25 min</span>
+					<span className="text-sm">{institution?.min_delivery_time} - {institution?.max_delivery_time} min</span>
 				</div>
 			</div>
 		</div>

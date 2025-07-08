@@ -132,10 +132,10 @@ const RestaurantCart = ({ product, institutionId }: Props) => {
 
     return (
         <>
-            <Card sx={{ borderRadius: '24px' }}>
-                <CardContent sx={{ display: 'flex', flexDirection: 'column', gap: 2, justifyContent: 'space-between', height: '100%' }}>
+            <Card sx={{ borderRadius: '24px', pb:0  }}>
+                <CardContent sx={{ display: 'flex', flexDirection: 'column', gap: 2, justifyContent: 'space-between', height: '100%', p:{lg:2, xs:1}, pb:{lg:2, xs:'8px'} ,}}>
                     <Box>
-                        <Box sx={{ width: '100%', height: '250px', position: 'relative' }}>
+                        <Box sx={{ width: '100%', height: {lg:'250px', xs:'150px'}, position: 'relative' }}>
                             <Image
                                 src={product.image}
                                 alt={product.name_ru}

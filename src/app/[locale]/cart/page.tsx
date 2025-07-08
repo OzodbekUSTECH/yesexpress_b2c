@@ -20,7 +20,6 @@ import {
 	useUpdateUserAddressMutation,
 	useGetPromocodeInfoMutation
 } from "@/src/lib/store/slices/UserSlice";
-import Link from 'next/link'
 import {MdAdd, MdEdit} from "react-icons/md";
 import {useDispatch, useSelector} from "react-redux";
 import {RootState} from "@/src/lib/store/store";
@@ -33,10 +32,10 @@ import {Minus, Plus} from "lucide-react";
 import {IoCardOutline} from "react-icons/io5";
 import {GiPaperBagOpen, GiTakeMyMoney} from "react-icons/gi";
 import {useGetDeliveryPriceQuery, useGetInstitutionDetailQuery} from "@/src/lib/store/slices/InstitutionSlices";
-import {getTokenFromLocalStorage} from "@/src/helpers/getTokenFromLocalStorage";
 import Swal from 'sweetalert2'
 import AddCardDialog from "@/src/components/payment-cards/AddCardDialog";
 import {useRouter} from "next/navigation";
+import AddAddressDialog from "@/src/components/address/AddAdressDialog";
 
 
 const Cart = () => {
@@ -44,7 +43,7 @@ const Cart = () => {
 	const {data: addresses} = useGetUserAddressesQuery()
 	const {data: cards} = useGetUserCardsQuery()
 	const [updateAddress] = useUpdateUserAddressMutation()
-	const token = getTokenFromLocalStorage()
+	const {token} = useSelector((state: RootState) => state.user);
 	const selectedAddress = addresses?.find(item => item.is_current)
 	const {data: institution} = useGetInstitutionDetailQuery(institutionId)
 	const {data: delivery} = useGetDeliveryPriceQuery({institution: institutionId, address: selectedAddress?.id})
@@ -60,6 +59,7 @@ const Cart = () => {
 	const [pamentType, setPamentType] = useState<{id:number, card:string} | 'cash'>('cash');
 
 	const [addCardDialogOpen, setAddCardDialogOpen] = useState(false);
+	const [addAddressDialogOpen, setAddAddressDialogOpen] = useState(false);
 
 	const dispatch = useDispatch();
 
@@ -143,6 +143,7 @@ const Cart = () => {
 		}
 	}
 
+	console.log(institution)
 	const handlePaymentChange = (type: {id:number, card:string} | 'cash') => {
 		if(type === 'cash') {
 			Swal.fire({
@@ -179,11 +180,11 @@ const Cart = () => {
 	}
 
 	return (
-		<Box sx={{ display: 'flex', justifyContent: 'center', pt: { xs: 8, lg: 15 }, px: 20 }}>
-			<Box sx={{ display: 'flex', gap: 4, maxWidth: '1040px', width: '100%' }}>
+		<Box sx={{ display: 'flex', justifyContent: 'center', pt: { xs: 10, lg: 15 }, px: {xs: 2, lg: 20} }}>
+			<Box sx={{ display: 'flex', flexDirection: {xs: 'column', lg: 'row'}, gap: 4, maxWidth: '1040px', width: '100%' }}>
 				{/* LEFT SIDE - Address and Cart Items */}
 				<Box sx={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 2 }}>
-					<Card sx={{p:2}}>
+					<Card sx={{p:{xs:0, lg: 2}}}>
 						<CardHeader title={'Адрес доставки'} titleTypographyProps={{ fontWeight: 'bold' }} />
 						<CardContent>
 							{addresses?.map((address) => (
@@ -204,8 +205,8 @@ const Cart = () => {
 									<Typography variant="subtitle2">{address.street}</Typography>
 								</Box>
 							))}
-							<Link
-								href={'/location'}
+							<Box
+								onClick={() => setAddAddressDialogOpen(true)}
 								style={
 									{
 										display: 'flex',
@@ -219,10 +220,10 @@ const Cart = () => {
 								}
 							>
 								<MdAdd size={24} />  <Typography variant="subtitle1"> Добавить новый адрес</Typography>
-							</Link>
+							</Box>
 						</CardContent>
 					</Card>
-					<Card sx={{p:2}}>
+					<Card sx={{p:{xs:0, lg: 2}}}>
 						<CardHeader title={'Ваш заказ'} titleTypographyProps={{ fontWeight: 'bold' }} action={
 							<IconButton onClick={() => dispatch(clearCart())}>
 								<IoMdTrash />
@@ -237,14 +238,15 @@ const Cart = () => {
 									justifyContent="space-between"
 									gap={1}
 									py={1}
+
 								>
 									<Avatar
 										src={item.image || ''}
 										variant="rounded"
-										sx={{ width: 96, height: 96, mr: 2, borderRadius:'16px' }}
+										sx={{ width: {xs: 56, lg: 96}, height: {xs: 56, lg: 96}, mr: {xs: 1, lg: 2}, borderRadius:'16px' }}
 									/>
 									<Box flexGrow={1}>
-										<Typography noWrap fontWeight={500}>
+										<Typography flexWrap maxWidth={'50%'} fontWeight={500}>
 											{item.name}
 										</Typography>
 										<Typography variant="body2" color="text.secondary">
@@ -276,7 +278,7 @@ const Cart = () => {
 									width="100%"
 									py={1}
 								>
-									<GiPaperBagOpen size={54} style={{ width: 96, height: 96, marginRight:'16px', borderRadius:'16px' }} />
+									<GiPaperBagOpen size={54} style={{ width: {xs: 56, lg: 96}, height: {xs: 56, lg: 96}, marginRight:'16px', borderRadius:'16px' }} />
 									<Box flexGrow={1}>
 										<Typography noWrap fontWeight={500}>
 											Пакет
@@ -293,8 +295,8 @@ const Cart = () => {
 						</CardContent>
 					</Card>
 				</Box>
-				<Box sx={{ width: 350, flexShrink: 0, position: 'sticky', top: '120px', alignSelf: 'flex-start' }}>
-					<Card sx={{ p: 2 }}>
+				<Box sx={{ width: {xs: '100%', lg: 350}, flexShrink: 0, position: 'sticky', top: '120px', alignSelf: 'flex-start' }}>
+					<Card sx={{p:{xs:0, lg: 2}}}>
 						<CardHeader title={'Способ оплаты'} titleTypographyProps={{ fontWeight: 'bold' }} action={
 							<IconButton onClick={() => setPaymentDialogOpen(true)}>
 								<MdEdit />
@@ -406,7 +408,8 @@ const Cart = () => {
 			<Dialog open={paymentDialogOpen} onClose={() => setPaymentDialogOpen(false)} maxWidth="xs" fullWidth>
 				<DialogTitle>Выберите способ оплаты</DialogTitle>
 				<DialogContent sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-					<Box
+					<Button
+
 						onClick={() => {
 							handlePaymentChange('cash')
 							setPaymentDialogOpen(false)
@@ -426,9 +429,11 @@ const Cart = () => {
 						<GiTakeMyMoney size={24} />
 						<Typography variant="subtitle1">Наличные</Typography>
 
-					</Box>
+					</Button>
+					{!institution?.payment_method?.payme && <Typography fontSize={14} color={'error'} >Заведение не принимает оплату карту в данный момент</Typography>}
 					{cards && cards.map(item => (
-						<Box
+						<Button
+							disabled={!institution?.payment_method?.payme}
 							key={item.id}
 							onClick={() => {
 								handlePaymentChange({id:item.id, card:item.hidden_number})
@@ -450,29 +455,26 @@ const Cart = () => {
 						>
 							<IoCardOutline size={24} />
 							<Typography variant="subtitle1">{item?.hidden_number}</Typography>
-						</Box>
+						</Button>
 					))}
-					<Box
+					<Button
+						disabled
 						onClick={() =>  setAddCardDialogOpen(true)}
+						variant="outlined"
 						sx={
 							{
-								p:2,
-								border:`2px solid #eee`,
 								borderRadius:'12px',
-								cursor:'pointer',
-								display:'flex',
-								alignItems:'center',
-								gap:2
 							}
 						}
 					>
 						<MdAdd size={24} />
 						<Typography variant="subtitle1">Добавить карту</Typography>
 
-					</Box>
+					</Button>
 				</DialogContent>
 			</Dialog>
 			<AddCardDialog open={addCardDialogOpen} onClose={() =>  setAddCardDialogOpen(false)} />
+			<AddAddressDialog open={addAddressDialogOpen} close={() => setAddAddressDialogOpen(false)}/>
 		</Box>
 	);
 };

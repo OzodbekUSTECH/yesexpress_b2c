@@ -17,6 +17,22 @@ import { orderType } from '@/src/types';
 import {useSelector} from "react-redux";
 import {RootState} from "@/src/lib/store/store";
 
+const statuses = {
+	created: 'Создано',
+	pending: 'Ожидание оплаты',
+	accepted: 'Принято',
+	ready: 'Приготовлено',
+	shipped: 'Доставляется',
+	rejected: 'Отменено',
+	closed: 'Выполнено'
+};
+
+const paymet_methods = {
+	cash: 'Наличные',
+	payme: 'Payme',
+};
+
+
 const Order = () => {
 	const { slug } = useParams() as { slug: string };
 	const [order, setOrder] = useState<orderType | null>(null);
@@ -61,9 +77,9 @@ const Order = () => {
 	}
 
 	return (
-		<Box sx={{ display: 'flex', justifyContent: 'center', pt: { xs: 8, lg: 15 }, px: 20 }}>
-			<Box sx={{ display: 'flex', gap: 4, maxWidth: '1040px', width: '100%' }}>
-				<Card sx={{ p: 2, flex: 1 }}>
+		<Box sx={{ display: 'flex', justifyContent: 'center', pt: { xs: 8, lg: 15 }, px: {xs: 2, lg: 20} }}>
+			<Box sx={{ display: 'flex', flexDirection: {xs: 'column', lg: 'row'}, gap: 4, maxWidth: '1040px', width: '100%' }}>
+				<Card sx={{ p: {lg:2, xs:1}, flex: 1 }}>
 					<CardHeader
 						title={`Заказ #${slug}`}
 						titleTypographyProps={{ fontWeight: 'bold' }}
@@ -112,22 +128,22 @@ const Order = () => {
 					</CardContent>
 				</Card>
 
-				<Card sx={{ p: 2, flex: 1, maxWidth:'30%' }}>
+				<Card sx={{ p: 2, flex: 1, maxWidth:{xs: '100%', lg: '30%'} }}>
 					<CardHeader
 						title="Детали заказа"
 						titleTypographyProps={{ fontWeight: 'bold' }}
 					/>
 					<CardContent>
-						<Typography>
-							Cтатус: {order.status}
+						<Typography fontSize={18} fontWeight={'500'}>
+							Cтатус: {statuses[order.status]}
 						</Typography>
-						<Typography>
+						<Typography fontSize={18} fontWeight={'500'}>
 							Время доставки: {order?.institution?.min_delivery_time} - {order?.institution?.max_delivery_time} мин
 						</Typography>
-						<Typography>
-							Cпособ оплаты: {order.payment_method}
+						<Typography fontSize={18} fontWeight={'500'}>
+							Cпособ оплаты: {paymet_methods[order.payment_method]}
 						</Typography>
-						<Typography>
+						<Typography fontSize={18} fontWeight={'500'}>
 							Cумма оплаты: {order.total_sum} сум
 						</Typography>
 					</CardContent>
