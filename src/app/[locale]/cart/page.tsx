@@ -136,14 +136,12 @@ const Cart = () => {
 		})
 		const data = await res.json();
 
-		console.log(data)
 		if (res.status === 200 || res.status === 201) {
 			router.push(`/order/${data.id}/`)
 			dispatch(clearCart())
 		}
 	}
 
-	console.log(institution)
 	const handlePaymentChange = (type: {id:number, card:string} | 'cash') => {
 		if(type === 'cash') {
 			Swal.fire({
@@ -431,7 +429,7 @@ const Cart = () => {
 
 					</Button>
 					{!institution?.payment_method?.payme && <Typography fontSize={14} color={'error'} >Заведение не принимает оплату карту в данный момент</Typography>}
-					{cards && cards.map(item => (
+					{cards && cards?.data?.map(item => (
 						<Button
 							disabled={!institution?.payment_method?.payme}
 							key={item.id}
@@ -458,7 +456,7 @@ const Cart = () => {
 						</Button>
 					))}
 					<Button
-						disabled
+						disabled={!institution?.payment_method?.payme}
 						onClick={() =>  setAddCardDialogOpen(true)}
 						variant="outlined"
 						sx={

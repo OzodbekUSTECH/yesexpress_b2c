@@ -8,6 +8,7 @@ import Providers from './providers';
 import Header from "@/src/components/header/desktop/Header";
 import { Toaster } from "react-hot-toast";
 import Head from "next/head";
+import Footer from "@/src/components/footer/Footer";
 
 export const metadata: Metadata = {
 	title: 'Yes Express!',
@@ -43,6 +44,7 @@ export default async function RootLayout({ children }: Props) {
 			<Toaster />
 			<Header />
 			{children}
+			<Footer />
 		</Providers>
 		</body>
 		</html>

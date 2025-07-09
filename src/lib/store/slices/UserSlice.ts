@@ -46,16 +46,24 @@ export const UserApi = createApi({
 			}),
 			invalidatesTags: ['address']
 		}),
-		getUserCards: builder.query<cardType[], void>({
+		getUserCards: builder.query<{"status": string, "data": cardType[]}, void>({
 			query: () => ({
-				url: '/payme/payme-cards/',
+				url: '/payme/cards/',
 				method: 'GET'
 			}),
 			providesTags: ['cards']
 		}),
-		postNewCard: builder.mutation<cardType, Partial<cardType> >({
+		postNewCard: builder.mutation<any, Partial<cardType> >({
 			query: (data) => ({
-				url: `/payme/payme-cards/`,
+				url: `/payme/card-add/`,
+				method: 'POST',
+				body: data
+			}),
+			invalidatesTags: ['cards']
+		}),
+		verifyNewCard: builder.mutation<cardType, {"card_id": number, "code": string} >({
+			query: (data) => ({
+				url: `/payme/card-verify/`,
 				method: 'POST',
 				body: data
 			}),
@@ -79,5 +87,6 @@ export const {
 	useAddUserAddressMutation,
 	useGetUserCardsQuery,
 	useGetPromocodeInfoMutation,
-	usePostNewCardMutation
+	usePostNewCardMutation,
+	useVerifyNewCardMutation,
 } = UserApi;
