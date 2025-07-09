@@ -65,7 +65,7 @@ const Footer = () => {
 			<Divider />
 
 			<Container sx={{pt:2}}>
-				<Typography color={'gray'} fontWeight={'500'}>OOO "YESEXPRESS"</Typography>
+				<Typography color="gray" fontWeight="500">OOO &quot;YESEXPRESS&quot;</Typography>
 			</Container>
 		</Box>
 	);
