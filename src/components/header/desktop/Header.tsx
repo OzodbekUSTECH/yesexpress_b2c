@@ -44,7 +44,7 @@ const Header = () => {
 					<Image width={70} height={70} src="/logo.png" alt="header-logo" />
 				</Link>
 				<SearchForRestaurants />
-				<AddressDropDown />
+				<AddressDropDown openLogInDialog={() => setOpen(true)} />
 			</div>
 
 			<div className="flex items-center 2xl:gap-8 gap-5 flex-none">
