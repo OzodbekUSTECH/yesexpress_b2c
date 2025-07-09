@@ -7,7 +7,7 @@ import {
 	IconButton,
 	Menu,
 	Typography,
-	Avatar,
+	Avatar, Badge,
 } from '@mui/material';
 import {
 	ShoppingBasket,
@@ -20,12 +20,11 @@ import { RootState } from '@/src/lib/store/store';
 import {
 	incrementQuantity,
 	decrementQuantity,
-	clearCart,
 } from '@/src/lib/store/features/CartSlice';
 import { formatNumberWithSpaces } from "@/src/helpers/formatNumberWithSpaces";
-import { IoMdTrash } from "react-icons/io";
 import { CartItem, userType } from "@/src/types";
 import { useRouter } from "next/navigation";
+import {ShoppingBasketIcon} from "lucide-react";
 
 interface IBusketDropdown {
 	user: userType | undefined;
@@ -89,9 +88,26 @@ const BusketDropdown = ({ user, openLogInDialog }: IBusketDropdown) => {
 				<Box sx={{ width: 400, px: 2, py: 2 }}>
 					<Box display="flex" justifyContent="space-between" alignItems="center">
 						<Typography variant="h6">Корзина</Typography>
-						<IconButton onClick={() => dispatch(clearCart())}>
-							<IoMdTrash />
-						</IconButton>
+						<Badge
+							color="error"
+							variant="dot"
+							overlap="circular"
+							invisible={cart.length === 0}
+							sx={{
+								position: 'relative',
+								'.MuiBadge-badge': {
+									top: 4,
+									right: 4,
+								},
+							}}
+						>
+							<IconButton
+								onClick={handleClick}
+								sx={{ display: { lg: 'none' } }}
+							>
+								<ShoppingBasketIcon />
+							</IconButton>
+						</Badge>
 					</Box>
 
 					<Divider sx={{ my: 1 }} />

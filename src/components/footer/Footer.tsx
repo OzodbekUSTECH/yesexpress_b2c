@@ -9,6 +9,11 @@ const Footer = () => {
 				<Box sx={{
 					display: 'flex',
 					justifyContent: 'space-between',
+					flexDirection: {
+						md: 'row',
+						xs: 'column',
+					},
+					gap:2,
 					pb:2
 				}}>
 					<Box sx={{

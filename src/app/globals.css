@@ -310,3 +310,11 @@ html {
   scrollbar-width: thin;
   scrollbar-color: #54B24E transparent;
 }
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
