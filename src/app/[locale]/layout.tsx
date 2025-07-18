@@ -3,7 +3,7 @@ import { hasLocale } from 'next-intl';
 import { routing } from '@/src/i18n/routing';
 import '../globals.css';
 import type { Metadata } from 'next';
-import { getLocale, getMessages } from 'next-intl/server';
+import { getMessages } from 'next-intl/server';
 import Providers from './providers';
 import Header from "@/src/components/header/desktop/Header";
 import { Toaster } from "react-hot-toast";
@@ -20,14 +20,14 @@ export function generateStaticParams() {
 	return routing.locales.map((locale) => ({ locale }));
 }
 
-// ✅ Fix: remove `params` from Props since we use `getLocale()`
-type Props = {
+export default async function RootLayout({
+											 children,
+											 params
+										 }: {
 	children: React.ReactNode;
-};
-
-export default async function RootLayout({ children }: Props) {
-	const locale = await getLocale(); // ✅ Safe way to get the locale
-
+	params: Promise<{locale: string}>;
+}) {
+	const {locale} = await params;
 	if (!hasLocale(routing.locales, locale)) {
 		notFound();
 	}

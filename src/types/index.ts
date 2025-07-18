@@ -146,7 +146,7 @@ export type products = {
 }
 
 export type cookieToken = {
-	token: string | null;
+	data: {token: string, address: addressType} | null;
 	auth: boolean | null;
 }
 

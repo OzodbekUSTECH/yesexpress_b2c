@@ -24,7 +24,7 @@ import {
 import { formatNumberWithSpaces } from "@/src/helpers/formatNumberWithSpaces";
 import { CartItem, userType } from "@/src/types";
 import { useRouter } from "next/navigation";
-import {ShoppingBasketIcon} from "lucide-react";
+import {useTranslations} from "next-intl";
 
 interface IBusketDropdown {
 	user: userType | undefined;
@@ -35,6 +35,7 @@ const BusketDropdown = ({ user, openLogInDialog }: IBusketDropdown) => {
 	const { items: cart, institutionId } = useSelector((state: RootState) => state.cart);
 	const dispatch = useDispatch();
 	const router = useRouter();
+	const t = useTranslations('header')
 
 	const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
 	const [mounted, setMounted] = useState(false);
@@ -75,39 +76,36 @@ const BusketDropdown = ({ user, openLogInDialog }: IBusketDropdown) => {
 					display: { xs: 'none', lg: 'flex' } // ✅ Only visible on lg+
 				}}
 			>
-				{totalPrice.toLocaleString()} сум
+				{totalPrice.toLocaleString()} {t('currency')}
 			</Button>
-			<IconButton
-				onClick={handleClick}
-				sx={{display: {lg: 'none'}}}
-			>
-				<ShoppingBasket />
-			</IconButton>
+			<Box sx={{ display: { lg: 'none' } }}>
+				<Badge
+					color="error"
+					variant="dot"
+					overlap="circular"
+					invisible={cart.length === 0}
+					sx={{
+						position: 'relative',
+						'.MuiBadge-badge': {
+							top: 4,
+							right: 4,
+						},
+					}}
+				>
+					<IconButton
+						onClick={handleClick}
+						sx={{ display: { lg: 'none' } }}
+					>
+						<ShoppingBasket />
+					</IconButton>
+				</Badge>
+			</Box>
 
 			<Menu anchorEl={anchorEl} open={open} onClose={handleClose} sx={{ mt: 1 }}>
 				<Box sx={{ width: 400, px: 2, py: 2 }}>
 					<Box display="flex" justifyContent="space-between" alignItems="center">
-						<Typography variant="h6">Корзина</Typography>
-						<Badge
-							color="error"
-							variant="dot"
-							overlap="circular"
-							invisible={cart.length === 0}
-							sx={{
-								position: 'relative',
-								'.MuiBadge-badge': {
-									top: 4,
-									right: 4,
-								},
-							}}
-						>
-							<IconButton
-								onClick={handleClick}
-								sx={{ display: { lg: 'none' } }}
-							>
-								<ShoppingBasketIcon />
-							</IconButton>
-						</Badge>
+						<Typography variant="h6">{t('bucket')}</Typography>
+
 					</Box>
 
 					<Divider sx={{ my: 1 }} />
@@ -167,12 +165,12 @@ const BusketDropdown = ({ user, openLogInDialog }: IBusketDropdown) => {
 					>
 						{user?.phone_number ? (
 							<Box display="flex" justifyContent="space-between" width="100%">
-								<span>Продолжить</span>
-								<span>{totalPrice} sum</span>
+								<span>{t('continue')}</span>
+								<span>{totalPrice} {t('currency')}</span>
 							</Box>
 						) : (
 							<Box display="flex" justifyContent="center" width="100%" sx={{cursor: 'pointer'}}>
-								<span>Войдите</span>
+								<span>{t('logIn')}</span>
 							</Box>
 						)}
 					</Button>

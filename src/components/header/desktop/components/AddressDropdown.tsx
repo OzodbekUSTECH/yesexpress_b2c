@@ -18,8 +18,10 @@ import AddAddressDialog from "@/src/components/address/AddAdressDialog";
 import React, {useState} from "react";
 import {useSelector} from "react-redux";
 import {RootState} from "@/src/lib/store/store";
+import {useTranslations} from "next-intl";
 
 const AddressDropDown = ({openLogInDialog}: {openLogInDialog: () => void}) => {
+	const t = useTranslations('header')
 
 	const user = useSelector((state: RootState) => state.user);
 	const {data: addresses} = useGetUserAddressesQuery()
@@ -40,7 +42,7 @@ const AddressDropDown = ({openLogInDialog}: {openLogInDialog: () => void}) => {
 			>
 				<MapPinned className="shrink-0 w-[30px] h-[30px] max-xl:w-[20px] max-xl:h-[20px]" color="white" />
 				<span className="text-white truncate select-none max-xl:hidden">
-					{selectedAddress?.name || 'Добавьте адрес доставки'}
+					{selectedAddress?.name || t('addAddress')}
 				</span>
 				<ChevronDown color="white" />
 			</DropdownMenuTrigger>
@@ -49,7 +51,7 @@ const AddressDropDown = ({openLogInDialog}: {openLogInDialog: () => void}) => {
 					<DropdownMenuLabel className={'dropdown-menu-label !w-full'} onClick={() => setOpen(true)} >
 						<div className="flex gap-2 grow">
 							<MapPin color="green" width={30} height={30} />
-							<span className="text-xl">Добавить новый адрес</span>
+							<span className="text-xl">{t('addNewAddress')}</span>
 						</div>
 						<div className="flex gap-2">
 							<div className="border-r border-r-gray-500"></div>
@@ -58,7 +60,7 @@ const AddressDropDown = ({openLogInDialog}: {openLogInDialog: () => void}) => {
 					</DropdownMenuLabel>
 				) : (
 					<DropdownMenuLabel className={'dropdown-menu-label'} onClick={openLogInDialog}>
-						<span>Войдите</span>
+						<span>{t('logIn')}</span>
 					</DropdownMenuLabel>
 				)}
 

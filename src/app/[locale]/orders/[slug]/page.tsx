@@ -1,6 +1,5 @@
 "use client"
 
-'use client';
 
 import {
 	Box,
@@ -8,7 +7,6 @@ import {
 	CardContent,
 	CardHeader,
 	Typography,
-	CircularProgress,
 } from '@mui/material';
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
@@ -16,28 +14,14 @@ import { GeolocationControl, Placemark, YMaps, Map } from '@pbe/react-yandex-map
 import { orderType } from '@/src/types';
 import {useSelector} from "react-redux";
 import {RootState} from "@/src/lib/store/store";
-
-const statuses = {
-	created: 'Создано',
-	pending: 'Ожидание оплаты',
-	accepted: 'Принято',
-	ready: 'Приготовлено',
-	shipped: 'Доставляется',
-	rejected: 'Отменено',
-	closed: 'Выполнено'
-};
-
-const paymet_methods = {
-	cash: 'Наличные',
-	payme: 'Payme',
-};
+import {useTranslations} from "next-intl";
 
 
 const Order = () => {
 	const { slug } = useParams() as { slug: string };
 	const [order, setOrder] = useState<orderType | null>(null);
-	const [loading, setLoading] = useState(true);
 	const {token} = useSelector((state: RootState) => state.user);
+	const t = useTranslations('order')
 
 	useEffect(() => {
 		const fetchOrder = async () => {
@@ -49,39 +33,21 @@ const Order = () => {
 				const data = await res.json();
 				setOrder(data);
 			} catch (error) {
-				console.error('Failed to fetch order:', error);
+				console.error('Failed to fetch orders:', error);
 			} finally {
-				setLoading(false);
 			}
 		};
 
 		if (slug) fetchOrder();
 	}, [slug, token]);
 
-	if (loading) {
-		return (
-			<Box sx={{ display: 'flex', justifyContent: 'center', mt: 10 }}>
-				<CircularProgress />
-			</Box>
-		);
-	}
-
-	if (!order) {
-		return (
-			<Box sx={{ display: 'flex', justifyContent: 'center', mt: 10 }}>
-				<Typography variant="h6" color="error">
-					Ошибка загрузки заказа
-				</Typography>
-			</Box>
-		);
-	}
 
 	return (
-		<Box sx={{ display: 'flex', justifyContent: 'center', pt: { xs: 8, lg: 15 }, px: {xs: 2, lg: 20} }}>
+		<Box sx={{ display: 'flex', justifyContent: 'center', py: { xs: 8, lg: 15 }, px: {xs: 2, lg: 20} }}>
 			<Box sx={{ display: 'flex', flexDirection: {xs: 'column', lg: 'row'}, gap: 4, maxWidth: '1040px', width: '100%' }}>
 				<Card sx={{ p: {lg:2, xs:1}, flex: 1 }}>
 					<CardHeader
-						title={`Заказ #${slug}`}
+						title={`${t('title')}${slug}`}
 						titleTypographyProps={{ fontWeight: 'bold' }}
 					/>
 					<CardContent>
@@ -95,8 +61,8 @@ const Order = () => {
 							<Map
 								defaultState={{
 									center: [
-										Number(order.address_coordinates?.latitude),
-										Number(order.address_coordinates?.longitude),
+										Number(order?.address_coordinates?.latitude),
+										Number(order?.address_coordinates?.longitude),
 									],
 									zoom: 11,
 								}}
@@ -130,21 +96,21 @@ const Order = () => {
 
 				<Card sx={{ p: 2, flex: 1, maxWidth:{xs: '100%', lg: '30%'} }}>
 					<CardHeader
-						title="Детали заказа"
+						title={t('details')}
 						titleTypographyProps={{ fontWeight: 'bold' }}
 					/>
 					<CardContent>
 						<Typography fontSize={18} fontWeight={'500'}>
-							Cтатус: {statuses[order.status as keyof typeof statuses] ?? 'Неизвестно'}
+							{t('status')}: {t(`status_${order?.status}`) ?? t('unknown')}
 						</Typography>
 						<Typography fontSize={18} fontWeight={'500'}>
-							Время доставки: {order?.institution?.min_delivery_time} - {order?.institution?.max_delivery_time} мин
+							{t('deliveryTime')}: {order?.institution?.min_delivery_time} - {order?.institution?.max_delivery_time} {t('time')}
 						</Typography>
 						<Typography fontSize={18} fontWeight={'500'}>
-							Способ оплаты: {paymet_methods[order.payment_method as keyof typeof paymet_methods] ?? 'Неизвестно'}
+							{t('paymentMethod')}: {t(`method_${order?.payment_method}`) ?? t('unknown')}
 						</Typography>
 						<Typography fontSize={18} fontWeight={'500'}>
-							Cумма оплаты: {order.total_sum} сум
+							{t('totalAmount')}: {order?.total_sum} {t('currency')}
 						</Typography>
 					</CardContent>
 				</Card>

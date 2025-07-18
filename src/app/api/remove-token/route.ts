@@ -2,7 +2,7 @@ import { cookies } from 'next/headers';
 
 export async function POST() {
 	// Overwrite the cookie with an expired date to remove it
-	(await cookies()).set('access_token', '', {
+	(await cookies()).set('details', '', {
 		httpOnly: true,
 		secure: process.env.NODE_ENV === 'production',
 		sameSite: 'strict',

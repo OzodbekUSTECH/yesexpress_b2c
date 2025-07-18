@@ -21,7 +21,7 @@ export default function Providers({ children, locale, messages }: Props) {
 		<Provider store={store}>
 			<AppRouterCacheProvider>
 				<ThemeProvider theme={theme}>
-					<NextIntlClientProvider locale={locale} messages={messages}>
+					<NextIntlClientProvider locale={locale} messages={messages} timeZone="Asia/Tashkent">
 						<LoaderWrapper>
 							{children}
 						</LoaderWrapper>

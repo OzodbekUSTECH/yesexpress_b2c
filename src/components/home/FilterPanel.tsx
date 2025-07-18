@@ -2,8 +2,9 @@
 
 import { useEffect, useRef } from "react";
 import { ArrowUpNarrowWide } from "lucide-react";
-import { institutionCategory } from "@/src/types";
+import {institutionCategory} from "@/src/types";
 import Image from 'next/image'
+import {useLocale, useTranslations} from "next-intl";
 
 
 interface FilterPanelProps {
@@ -14,6 +15,7 @@ interface FilterPanelProps {
 
 export default function FilterPanel({ activeCategory, setActiveCategory, categories }: FilterPanelProps) {
 	const containerRef = useRef<HTMLDivElement>(null);
+	const t = useTranslations('home');
 
 	const toggleFilter = (newCategory: number) => {
 		setActiveCategory(newCategory);
@@ -34,12 +36,23 @@ export default function FilterPanel({ activeCategory, setActiveCategory, categor
 		el.addEventListener("wheel", handleWheel, { passive: false });
 		return () => el.removeEventListener("wheel", handleWheel);
 	}, []);
+	
+	const locale = useLocale()
 
+	const getLocalizedTitle = (option: institutionCategory) => {
+		const fallback = option.title_ru;
+		return (
+			(locale === 'en' && option.title_en) ||
+			(locale === 'uz' && option.title_uz) ||
+			fallback
+		);
+	};
+	
 	return (
 		<div className="my-8 md:my-4">
 			<h3 className="flex items-center gap-2 text-black mb-4 max-sm:hidden">
 				<ArrowUpNarrowWide size={35} />
-				<span className="home-title">Sorting</span>
+				<span className="home-title">{t('sorting')}</span>
 			</h3>
 
 			<div ref={containerRef} className="filter-items">
@@ -63,7 +76,7 @@ export default function FilterPanel({ activeCategory, setActiveCategory, categor
 									: "bg-white"
 							}`}
 						>
-							{option.title_ru}
+							{getLocalizedTitle(option)}
 						</span>
 					</button>
 				))}

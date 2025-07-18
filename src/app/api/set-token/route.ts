@@ -1,7 +1,7 @@
 import { cookies } from 'next/headers';
 
 export async function POST(req: Request) {
-	const { token } = await req.json();
+	const token = await req.json();
 
 	if (!token) {
 		return new Response(JSON.stringify({ error: 'Token missing' }), { status: 400 });
@@ -11,7 +11,7 @@ export async function POST(req: Request) {
 	const farFuture = new Date();
 	farFuture.setFullYear(farFuture.getFullYear() + 100);
 
-	(await cookies()).set('access_token', token, {
+	(await cookies()).set('details', JSON.stringify(token), {
 		httpOnly: true,
 		secure: process.env.NODE_ENV === 'production',
 		sameSite: 'strict',

@@ -13,12 +13,14 @@ import { RootState } from "@/src/lib/store/store";
 import {Dialog, DialogContent, DialogTitle} from "@mui/material";
 import LogInForm from "@/src/components/authorization/LogInForm";
 import Image from 'next/image'
+import {useTranslations} from "next-intl";
 
 const Header = () => {
 	const [isScrolled, setIsScrolled] = useState(false);
 	const cart = useSelector((state: RootState) => state.cart);
 	const user = useSelector((state: RootState) => state.user);
 	const [open, setOpen] = useState(false);
+	const t = useTranslations('header')
 
 	const [mounted, setMounted] = useState(false);
 	useEffect(() => {
@@ -53,7 +55,7 @@ const Header = () => {
 				<ProfileDropdown openLogInDialog={() => setOpen(true)} />
 			</div>
 			<Dialog open={open} onClose={() => setOpen(false)}>
-				<DialogTitle>Войдите</DialogTitle>
+				<DialogTitle>{t('logIn')}</DialogTitle>
 				<DialogContent>
 					<LogInForm />
 				</DialogContent>

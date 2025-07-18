@@ -15,14 +15,13 @@ export const metadata: Metadata = {
 
 };
 
-
-
 export default async function Home() {
-	const { auth, token }: cookieToken = await getTokenFromCookie();
-	const data = await fetch(`${process.env.WEB_APP_URL}/institutions/?lat=39.6751743244909&long=66.9513492982867`, {
+	const {auth, data: userData}: cookieToken = await getTokenFromCookie();
+	const endpointWithLocation = `/institutions/?lat=${userData?.address?.latitude}&long=${userData?.address?.longitude}`;
+	const data = await fetch(auth ? process.env.WEB_APP_URL + endpointWithLocation : `${process.env.WEB_APP_URL}/institutions/?lat=39.6751743244909&long=66.9513492982867`, {
 		method: "GET",
 		headers: auth ? {
-			'Authorization': `Token ${token}`
+			'Authorization': `Token ${userData?.token}`
 		} : {}
 	})
 	const institutions = await data.json()
@@ -30,7 +29,7 @@ export default async function Home() {
 	const bannersData = await fetch(`${process.env.WEB_APP_URL}/banner/`, {
 		method: "GET",
 		headers: auth ? {
-			'Authorization': `Token ${token}`
+			'Authorization': `Token ${userData?.token}`
 		} : {}
 	})
 
@@ -39,7 +38,7 @@ export default async function Home() {
 	const storiesData = await fetch(`${process.env.WEB_APP_URL}/stories/stories-list/`, {
 		method: "GET",
 		headers: auth ? {
-			'Authorization': `Token ${token}`
+			'Authorization': `Token ${userData?.token}`
 		} : {}
 	})
 

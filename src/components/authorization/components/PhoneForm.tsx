@@ -5,6 +5,7 @@ import * as yup from 'yup';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { TextField, Button } from '@mui/material';
 import { useGetVerificationCodeMutation } from '@/src/lib/store/slices/AuthSlices';
+import {useTranslations} from "next-intl";
 
 const schema = yup.object().shape({
 	phone_number: yup
@@ -23,6 +24,7 @@ export default function PhoneForm({ onSuccess }: { onSuccess: (phone: string) =>
 		handleSubmit,
 		formState: { errors },
 	} = useForm<PhoneFormData>({ resolver: yupResolver(schema) });
+	const t = useTranslations('header')
 
 	const [getVerificationCode, { isLoading }] = useGetVerificationCodeMutation();
 
@@ -43,7 +45,7 @@ export default function PhoneForm({ onSuccess }: { onSuccess: (phone: string) =>
 				render={({ field }) => (
 					<TextField
 						{...field}
-						label="Номер телефона"
+						label={t("phoneNumber")}
 						placeholder={'998XXXXXXXXX'}
 						fullWidth
 						error={!!errors.phone_number}
@@ -52,7 +54,7 @@ export default function PhoneForm({ onSuccess }: { onSuccess: (phone: string) =>
 				)}
 			/>
 			<Button type="submit" fullWidth variant="contained" disabled={isLoading}>
-				Получить код
+				{t("getCode")}
 			</Button>
 		</form>
 	);

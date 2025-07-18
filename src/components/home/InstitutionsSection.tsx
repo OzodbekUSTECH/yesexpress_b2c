@@ -6,9 +6,12 @@ import {institutionType} from "@/src/types";
 import RestaurantItem from "@/src/components/home/RestaurantItem";
 import {useGetInstitutionsQuery, useGetInstitutionCategoryQuery} from "@/src/lib/store/slices/InstitutionSlices";
 import {removeEmptyKeys} from "@/src/helpers/removeEmptyKeys";
+import {useTranslations} from "next-intl";
 
 const InstitutionsSection = () => {
 	const [activeCategory, setActiveCategory] = useState<number>(0)
+	const t = useTranslations('home');
+
 	const {data: institutions} = useGetInstitutionsQuery(
 		removeEmptyKeys({
 			lat:'39.6751743244909',
@@ -22,7 +25,7 @@ const InstitutionsSection = () => {
 		<>
 			<FilterPanel activeCategory={activeCategory} setActiveCategory={setActiveCategory} categories={instCategories} />
 			<div className="my-10 space-y-4">
-				<h2 className="home-title">Рестораны</h2>
+				<h2 className="home-title">{t('restaurants')}</h2>
 				<div className="home-restaurants">
 					{institutions?.results?.map((institution: institutionType) => (
 						<RestaurantItem key={institution.id} institution={institution} />

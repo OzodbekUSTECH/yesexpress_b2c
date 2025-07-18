@@ -8,6 +8,8 @@ import { useVerifyUserMutation } from '@/src/lib/store/slices/AuthSlices';
 import { useDispatch } from 'react-redux';
 import { setUser } from '@/src/lib/store/features/userSlice';
 import toast from 'react-hot-toast';
+import {addressType} from "@/src/types";
+import {useTranslations} from "next-intl";
 
 const schema = yup.object().shape({
 	code: yup
@@ -30,6 +32,7 @@ export default function CodeForm({ phone_number, clearPhone }: { phone_number: s
 
 	const [verifyUser, { isLoading }] = useVerifyUserMutation();
 	const dispatch = useDispatch();
+	const t = useTranslations('header')
 
 	const onSubmit = async (data: CodeFormData) => {
 		try {
@@ -38,10 +41,21 @@ export default function CodeForm({ phone_number, clearPhone }: { phone_number: s
 				sms_code: Number(data.code),
 			}).unwrap();
 
+			const userJSON = await fetch('https://api.yesexpress.uz/api/addresses/', {
+				method: 'GET',
+				headers: {
+					'Content-Type': 'application/json',
+					'Authorization': `Token ${response.token}`,
+				},
+			});
+
+			const addresses: addressType[] = await userJSON.json()
+			const currentAddress = addresses?.find(item => item.is_current)
+
 			await fetch('/api/set-token', {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({ token: response.token }),
+				body: JSON.stringify({ token: response.token, address:currentAddress }),
 			});
 
 			dispatch(setUser(response));
@@ -59,7 +73,7 @@ export default function CodeForm({ phone_number, clearPhone }: { phone_number: s
 				render={({ field }) => (
 					<TextField
 						{...field}
-						label="Код"
+						label={t('code')}
 						fullWidth
 						error={!!errors.code}
 						helperText={errors.code?.message}
@@ -73,10 +87,10 @@ export default function CodeForm({ phone_number, clearPhone }: { phone_number: s
 						clearPhone(null)
 					}}
 				>
-					Назад
+					{t('back')}
 				</Button>
 				<Button type="submit" fullWidth variant="contained" disabled={isLoading}>
-					Подтвердить
+					{t('confirm')}
 				</Button>
 			</div>
 		</form>

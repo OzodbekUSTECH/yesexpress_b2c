@@ -24,10 +24,11 @@ export const InstitutionsApi = createApi({
 			}),
 			providesTags: ['institutions'],
 		}),
-		getInstitutionDetail: builder.query<any, number>({
-			query: (id) => ({
+		getInstitutionDetail: builder.query<any, {id:number, params: object}>({
+			query: ({id, params}) => ({
 				url: `/institutions/${id}/`,
-				method: 'GET'
+				method: 'GET',
+				params
 			}),
 			providesTags: ['institutions'],
 		}),

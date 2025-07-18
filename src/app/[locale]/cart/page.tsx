@@ -36,6 +36,7 @@ import Swal from 'sweetalert2'
 import AddCardDialog from "@/src/components/payment-cards/AddCardDialog";
 import {useRouter} from "next/navigation";
 import AddAddressDialog from "@/src/components/address/AddAdressDialog";
+import {useTranslations} from "next-intl";
 
 
 const Cart = () => {
@@ -45,9 +46,12 @@ const Cart = () => {
 	const [updateAddress] = useUpdateUserAddressMutation()
 	const {token} = useSelector((state: RootState) => state.user);
 	const selectedAddress = addresses?.find(item => item.is_current)
-	const {data: institution} = useGetInstitutionDetailQuery(institutionId)
+	const {data: institution} = useGetInstitutionDetailQuery({id:institutionId, params:{
+		address: selectedAddress?.id, lat: selectedAddress?.latitude, long: selectedAddress?.longitude,
+		}})
 	const {data: delivery} = useGetDeliveryPriceQuery({institution: institutionId, address: selectedAddress?.id})
 	const router = useRouter()
+	const t = useTranslations('cart')
 
 	const [getPromoInfo] = useGetPromocodeInfoMutation()
 	const [promoDialogOpen, setPromoDialogOpen] = useState(false);
@@ -137,7 +141,7 @@ const Cart = () => {
 		const data = await res.json();
 
 		if (res.status === 200 || res.status === 201) {
-			router.push(`/order/${data.id}/`)
+			router.push(`/orders/${data.id}/`)
 			dispatch(clearCart())
 		}
 	}
@@ -183,7 +187,7 @@ const Cart = () => {
 				{/* LEFT SIDE - Address and Cart Items */}
 				<Box sx={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 2 }}>
 					<Card sx={{p:{xs:0, lg: 2}}}>
-						<CardHeader title={'Адрес доставки'} titleTypographyProps={{ fontWeight: 'bold' }} />
+						<CardHeader title={t('address')} titleTypographyProps={{ fontWeight: 'bold' }} />
 						<CardContent>
 							{addresses?.map((address) => (
 								<Box
@@ -217,12 +221,12 @@ const Cart = () => {
 									}
 								}
 							>
-								<MdAdd size={24} />  <Typography variant="subtitle1"> Добавить новый адрес</Typography>
+								<MdAdd size={24} />  <Typography variant="subtitle1"> {t('addNewAddress')}</Typography>
 							</Box>
 						</CardContent>
 					</Card>
 					<Card sx={{p:{xs:0, lg: 2}}}>
-						<CardHeader title={'Ваш заказ'} titleTypographyProps={{ fontWeight: 'bold' }} action={
+						<CardHeader title={t('urOrder')} titleTypographyProps={{ fontWeight: 'bold' }} action={
 							<IconButton onClick={() => dispatch(clearCart())}>
 								<IoMdTrash />
 							</IconButton>
@@ -248,7 +252,7 @@ const Cart = () => {
 											{item.name}
 										</Typography>
 										<Typography variant="body2" color="text.secondary">
-											{formatNumberWithSpaces(item.price)} sum
+											{formatNumberWithSpaces(item.price)} {t('currency')}
 										</Typography>
 									</Box>
 									<Box
@@ -279,14 +283,14 @@ const Cart = () => {
 									<GiPaperBagOpen size={54} style={{ width: 96, height: 96, marginRight:'16px', borderRadius:'16px' }} />
 									<Box flexGrow={1}>
 										<Typography noWrap fontWeight={500}>
-											Пакет
+											{t('package')}
 										</Typography>
 										<Typography variant="body2" color="text.secondary">
-											{formatNumberWithSpaces(institution?.package_amount)} sum
+											{formatNumberWithSpaces(institution?.package_amount)} {t('currency')}
 										</Typography>
 									</Box>
 									<Typography  fontWeight="bold">
-										{packageQuantity} шт.
+										{packageQuantity} {t('pieces')}
 									</Typography>
 								</Box>
 							)}
@@ -295,7 +299,7 @@ const Cart = () => {
 				</Box>
 				<Box sx={{ width: {xs: '100%', lg: 350}, flexShrink: 0, position: 'sticky', top: '120px', alignSelf: 'flex-start' }}>
 					<Card sx={{p:{xs:0, lg: 2}}}>
-						<CardHeader title={'Способ оплаты'} titleTypographyProps={{ fontWeight: 'bold' }} action={
+						<CardHeader title={t("paymentMethod")} titleTypographyProps={{ fontWeight: 'bold' }} action={
 							<IconButton onClick={() => setPaymentDialogOpen(true)}>
 								<MdEdit />
 							</IconButton>
@@ -328,7 +332,7 @@ const Cart = () => {
 								sx={{ color: 'white', mb: 1 }}
 								onClick={() => setPromoDialogOpen(true)}
 							>
-								Ввести промокод
+								{t("enterPromocode")}
 							</Button>
 							<Box
 								sx={{
@@ -336,10 +340,10 @@ const Cart = () => {
 									py:1
 								}}
 							>
-								<Typography fontSize={18}>Выбранные блюда: {formatNumberWithSpaces(mealsPrice)} сум</Typography>
-								<Typography fontSize={18}>Доставка: {delivery?.price !== 0 ? `${formatNumberWithSpaces(delivery?.price)} сум` : 'Бесплатно'}</Typography>
-								{promocode && <Typography fontSize={18}>Промокод: -{formatNumberWithSpaces(promocode?.sum)} сум</Typography>}
-								<Typography fontSize={20} fontWeight={'bold'} >Итого: {formatNumberWithSpaces(priceWithDelivery)}</Typography>
+								<Typography fontSize={18}>{t("chosenMeals")} {formatNumberWithSpaces(mealsPrice)} сум</Typography>
+								<Typography fontSize={18}>{t("delivery")} {delivery?.price !== 0 ? `${formatNumberWithSpaces(delivery?.price)} ${t('currency')}` : t('free')}</Typography>
+								{promocode && <Typography fontSize={18}>{t("promocode")} -{formatNumberWithSpaces(promocode?.sum)} {t('currency')}</Typography>}
+								<Typography fontSize={20} fontWeight={'bold'} >{t("total")} {formatNumberWithSpaces(priceWithDelivery)}</Typography>
 							</Box>
 						</CardContent>
 						<CardActions>
@@ -350,19 +354,19 @@ const Cart = () => {
 								size={'large'}
 								onClick={submitOrder}
 							>
-								Подтвердить заказ
+								{t("confirmOrder")}
 							</Button>
 						</CardActions>
 					</Card>
 				</Box>
 			</Box>
 			<Dialog open={promoDialogOpen} onClose={() => setPromoDialogOpen(false)} maxWidth="xs" fullWidth>
-				<DialogTitle>Введите промокод</DialogTitle>
+				<DialogTitle>{t("enterPromoTitle")}</DialogTitle>
 				<DialogContent sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
 					{promoError && <Alert severity="error">{promoError}</Alert>}
 					{promocode && (
 						<Alert severity="success">
-							Промокод применен: -{formatNumberWithSpaces(promocode.sum)} сум
+							Промокод применен: -{formatNumberWithSpaces(promocode.sum)} {t("currency")}
 						</Alert>
 					)}
 
@@ -385,18 +389,18 @@ const Cart = () => {
 									setPromocode(res);
 									setPromoDialogOpen(false);
 								} else if ('code' in res && totalPrice < res.min_order_sum) {
-									setPromoError(`Минимальная сумма заказа для промокода: ${formatNumberWithSpaces(res.min_order_sum)} сум`);
+									setPromoError(`${t("promoOrderMinError")} ${formatNumberWithSpaces(res.min_order_sum)} ${t("currency")}`);
 								}
 							} catch (error: any) {
 								if (error?.promo_code?.[0]) {
 									setPromoError(error.promo_code[0]);
 								} else {
-									setPromoError('Ошибка при применении промокода');
+									setPromoError(t("promoApplyError"));
 								}
 							}
 						}}
 					>
-						Применить
+						{t("apply")}
 					</Button>
 				</DialogContent>
 			</Dialog>
@@ -404,7 +408,7 @@ const Cart = () => {
 
 			{/*card-dialog*/}
 			<Dialog open={paymentDialogOpen} onClose={() => setPaymentDialogOpen(false)} maxWidth="xs" fullWidth>
-				<DialogTitle>Выберите способ оплаты</DialogTitle>
+				<DialogTitle>{t("selectPaymentMethod")}</DialogTitle>
 				<DialogContent sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
 					<Button
 
@@ -425,10 +429,10 @@ const Cart = () => {
 						}
 					>
 						<GiTakeMyMoney size={24} />
-						<Typography variant="subtitle1">Наличные</Typography>
+						<Typography variant="subtitle1">{t("cash")}</Typography>
 
 					</Button>
-					{!institution?.payment_method?.payme && <Typography fontSize={14} color={'error'} >Заведение не принимает оплату карту в данный момент</Typography>}
+					{!institution?.payment_method?.payme && <Typography fontSize={14} color={'error'} >{t("cardNotSupported")}</Typography>}
 					{cards && cards?.data?.map(item => (
 						<Button
 							disabled={!institution?.payment_method?.payme}
@@ -466,7 +470,7 @@ const Cart = () => {
 						}
 					>
 						<MdAdd size={24} />
-						<Typography variant="subtitle1">Добавить карту</Typography>
+						<Typography variant="subtitle1">{t("addCard")}</Typography>
 
 					</Button>
 				</DialogContent>

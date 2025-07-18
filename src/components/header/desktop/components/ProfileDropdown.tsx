@@ -14,9 +14,11 @@ import Link from "next/link";
 import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "@/src/lib/store/store";
 import { clearUser } from "@/src/lib/store/features/userSlice";
+import {useTranslations} from "next-intl";
 
 const ProfileDropdown = ({openLogInDialog}: {openLogInDialog: () => void}) => {
 	const dispatch = useDispatch();
+	const t = useTranslations('header')
 
 	// ✅ Always get fresh user from Redux
 	const user = useSelector((state: RootState) => state.user);
@@ -56,12 +58,12 @@ const ProfileDropdown = ({openLogInDialog}: {openLogInDialog: () => void}) => {
 					<DropdownMenuSeparator />
 					<DropdownMenuGroup className="space-y-2">
 						<DropdownMenuItem>
-							<Link className="block w-full" href="/">
-								<span className="text-lg">Профиль</span>
+							<Link className="block w-full" href="/orders">
+								<span className="text-lg">{t('orders')}</span>
 							</Link>
 						</DropdownMenuItem>
 						<DropdownMenuItem onClick={logoutUser}>
-							<span className="text-lg">Выйти</span>
+							<span className="text-lg">{t('logOut')}</span>
 						</DropdownMenuItem>
 					</DropdownMenuGroup>
 				</DropdownMenuContent>
@@ -69,7 +71,7 @@ const ProfileDropdown = ({openLogInDialog}: {openLogInDialog: () => void}) => {
 				<DropdownMenuContent align="end" className="p-4 rounded-3xl">
 					<DropdownMenuGroup className="space-y-2">
 						<DropdownMenuItem onClick={() => openLogInDialog()}>
-							<span className="text-lg">Войти</span>
+							<span className="text-lg">{t('logIn')}</span>
 						</DropdownMenuItem>
 					</DropdownMenuGroup>
 				</DropdownMenuContent>

@@ -1,6 +1,93 @@
 {
-  "HomePage": {
-    "title": "Привет!",
-    "about": "Go to the about page"
-  }
+	"home": {
+		"offers": "Предложения:",
+		"sorting": "Сортировка",
+		"restaurants": "Рестораны"
+	},
+	"institution": {
+		"allRests": "Все рестораны",
+		"menu": "Меню",
+		"addBtn": "Добавить",
+		"time": "мин",
+		"currency": "сум",
+		"cancel": "Отмена"
+	},
+	"footer": {
+		"phone": "Мы в вашем телефоне!",
+		"about": "О компании",
+		"socials": "Следите за нами в",
+		"agreement": "Пользовательское соглашение",
+		"contacts": "Контакты",
+		"partner": "Стать партнером",
+		"courier": "Стать Курьером",
+		"comp": "ООО"
+	},
+	"header": {
+		"search": "Поиск",
+		"addAddress": "Добавьте адрес доставки",
+		"addNewAddress": "Добавить новый адрес",
+		"logIn": "Войдите",
+		"logOut": "Выйти",
+		"language": "Язык",
+		"bucket": "Корзина",
+		"currency": "сум",
+		"continue": "Продолжить",
+		"orders": "Заказы",
+		"code": "Код",
+		"back": "Назад",
+		"confirm": "Подтвердить",
+		"phoneNumber": "Номер телефона",
+		"getCode": "Получить код подтверждения"
+	},
+	"cart": {
+		"address": "Адрес доставки",
+		"addNewAddress": "Добавить новый адрес",
+		"urOrder": "Ваш заказ",
+		"currency": "сум",
+		"package": "Пакет",
+		"pieces": "шт.",
+		"paymentMethod": "Способ оплаты",
+		"cash": "Наличные",
+		"card": "Карта",
+		"enterPromocode": "Ввести промокод",
+		"chosenMeals": "Выбранные блюда:",
+		"delivery": "Доставка:",
+		"promocode": "Промокод:",
+		"total": "Итого:",
+		"free": "Бесплатно",
+		"confirmOrder": "Подтвердить заказ",
+		"enterPromoTitle": "Введите промокод",
+		"promoApplied": "Промокод применен",
+		"promoApplyError": "Ошибка при применении промокода",
+		"promoOrderMinError": "Минимальная сумма заказа для промокода",
+		"apply": "Применить",
+		"selectPaymentMethod": "Выберите способ оплаты",
+		"addCard": "Добавить карту",
+		"cardNotSupported": "Заведение не принимает оплату картой в данный момент",
+		"confirmCashChange": "Вы уверены что хотите поменять метод оплаты на наличные?",
+		"confirmCardChange": "Вы уверены что хотите поменять метод оплаты на карту",
+		"yes": "Да!",
+		"no": "Нет"
+	},
+	"order": {
+		"title": "Заказ #",
+		"details": "Детали заказа",
+		"status": "Cтатус",
+		"deliveryTime": "Время доставки",
+		"paymentMethod": "Способ оплаты",
+		"totalAmount": "Cумма оплаты",
+		"unknown": "Неизвестно",
+		"status_created": "Создано",
+		"status_pending": "Ожидание оплаты",
+		"status_accepted": "Принято",
+		"status_ready": "Приготовлено",
+		"status_shipped": "Доставляется",
+		"status_rejected": "Отменено",
+		"status_closed": "Выполнено",
+		"method_cash": "Наличные",
+		"currency": "сум",
+		"time": "мин",
+		"method_payme": "Payme"
+	}
+
 }

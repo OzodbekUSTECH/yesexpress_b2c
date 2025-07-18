@@ -1,8 +1,14 @@
+"use client";
+
 import React from 'react';
 import {Box, Button, Container, Divider, Typography} from "@mui/material";
 import {SiAppstore, SiGoogleplay} from "react-icons/si";
+import Link from "next/link";
+import {useTranslations} from "next-intl";
 
 const Footer = () => {
+	const t = useTranslations('footer');
+
 	return (
 		<Box component={'footer'} bgcolor={'#eee'} py={2}>
 			<Container >
@@ -23,18 +29,22 @@ const Footer = () => {
 						width: 'fit-content',
 					}}>
 						<Typography fontSize={20} fontWeight='600'>
-							Мы в вашем телефоне!
+							{t('phone')}
 						</Typography>
-						<Button
-							variant={'outlined'}
-							sx={{
-							p:2,
-						}} startIcon={<SiAppstore />}> App Store</Button>
-						<Button
-							variant={'outlined'}
-							sx={{
-							p:2,
-						}} startIcon={<SiGoogleplay />}> Google Play</Button>
+						<a href={'https://app.yesexpress.uz/'}>
+							<Button
+								variant={'outlined'}
+								sx={{
+									p:2,
+								}} startIcon={<SiAppstore />}> App Store</Button>
+						</a>
+						<a href={'https://app.yesexpress.uz/'}>
+							<Button
+								variant={'outlined'}
+								sx={{
+									p:2,
+								}} startIcon={<SiGoogleplay />}> Google Play</Button>
+						</a>
 					</Box>
 					<Box sx={{
 						display: 'flex',
@@ -43,13 +53,12 @@ const Footer = () => {
 						width: 'fit-content',
 					}}>
 						<Typography fontSize={20} fontWeight='600'>
-							О компании
+							{t('about')}
 						</Typography>
-						<Typography>Пользовательское соглашение</Typography>
-						<Typography>Контакты</Typography>
-						<Typography>Стать партнером</Typography>
-						<Typography>Стать Курьером</Typography>
-						<Typography>Еда для бизнеса</Typography>
+						<Typography>{t('agreement')}</Typography>
+						<Typography><a href={'tel:888-222-555'}>{t('contacts')}</a></Typography>
+						<Typography><a href={'tel:888-222-555'}>{t('partner')}</a></Typography>
+						<Typography><a href={'tel:888-222-555'}>{t('courier')}</a></Typography>
 					</Box>
 					<Box sx={{
 						display: 'flex',
@@ -58,10 +67,10 @@ const Footer = () => {
 						width: 'fit-content',
 					}}>
 						<Typography fontSize={20} fontWeight='600'>
-							Следите за нами в
+							{t('socials')}
 						</Typography>
-						<Typography>Instagram</Typography>
-						<Typography>Facebook</Typography>
+						<Link target="_blank" href={'http://instagram.com/yes_express_uz/'}><Typography>Instagram</Typography></Link>
+						{/*<Typography>Facebook</Typography>*/}
 					</Box>
 				</Box>
 
@@ -70,7 +79,7 @@ const Footer = () => {
 			<Divider />
 
 			<Container sx={{pt:2}}>
-				<Typography color="gray" fontWeight="500">OOO &quot;YESEXPRESS&quot;</Typography>
+				<Typography color="gray" fontWeight="500">{t('comp')} &quot;YESEXPRESS&quot;</Typography>
 			</Container>
 		</Box>
 	);

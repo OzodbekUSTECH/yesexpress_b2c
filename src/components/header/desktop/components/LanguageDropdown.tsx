@@ -11,16 +11,18 @@ import { Globe } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import {useDispatch} from "react-redux";
 import {setLoading} from "@/src/lib/store/features/loaderSlice";
+import {useTranslations} from "next-intl";
 
 const LanguageDropdown = () => {
   const router = useRouter();
   const pathname = usePathname();
   const dispatch = useDispatch();
+  const t = useTranslations('header')
 
   const supportedLanguages = [
     { lang: "Русский", locale: "ru" },
-    { lang: "Английский", locale: "en" },
-    { lang: "Узбекский", locale: "uz" },
+    { lang: "English", locale: "en" },
+    { lang: "O'zbekcha", locale: "uz" },
   ];
 
   const changeLocale = (newLocale: string) => {
@@ -35,7 +37,7 @@ const LanguageDropdown = () => {
       <DropdownMenu>
         <DropdownMenuTrigger className="flex flex-col items-center gap-0.5 cursor-pointer px-2 py-3 rounded-2xl hover:bg-gray-100 transition-all duration-200">
           <Globe />
-          <span className={'max-xl:hidden'}>Language</span>
+          <span className={'max-xl:hidden'}>{t('language')}</span>
         </DropdownMenuTrigger>
         <DropdownMenuContent className="rounded-xl py-2">
           <DropdownMenuGroup>

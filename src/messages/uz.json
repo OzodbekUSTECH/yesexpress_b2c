@@ -1,6 +1,92 @@
 {
-  "HomePage": {
-    "title": "Salom!",
-    "about": "Go to the about page"
-  }
+	"home": {
+		"offers": "Takliflar:",
+		"sorting": "Saralash",
+		"restaurants": "Restoranlar"
+	},
+	"institution": {
+		"allRests": "Barcha restoranlar",
+		"menu": "Menyu",
+		"addBtn": "Qoʻshish",
+		"time": "daqiqa",
+		"currency": "soʻm",
+		"cancel": "Bekor qilish"
+	},
+	"footer": {
+		"phone": "Biz telefoningizdamiz!",
+		"about": "Kompaniya haqida",
+		"socials": "Bizni kuzatib boring",
+		"agreement": "Foydalanuvchi shartnomasi",
+		"contacts": "Aloqalar",
+		"partner": "Hamkor boʻlish",
+		"courier": "Kuryer boʻlish",
+		"comp": "MChJ"
+	},
+	"header": {
+		"search": "Qidiruv",
+		"addAddress": "Yetkazib berish manzilini qoʻshing",
+		"addNewAddress": "Yangi manzil qoʻshish",
+		"logIn": "Kirish",
+		"logOut": "Chiqish",
+		"language": "Til",
+		"bucket": "Savat",
+		"currency": "soʻm",
+		"continue": "Davom etish",
+		"orders": "Buyurtmalar",
+		"code": "Kod",
+		"back": "Ortga",
+		"confirm": "Tasdiqlash",
+		"phoneNumber": "Telefon raqami",
+		"getCode": "Tasdiqlash kodini olish"
+	},
+	"cart": {
+		"address": "Yetkazib berish manzili",
+		"addNewAddress": "Yangi manzil qoʻshish",
+		"urOrder": "Sizning buyurtmangiz",
+		"currency": "soʻm",
+		"package": "Paket",
+		"pieces": "dona",
+		"paymentMethod": "Toʻlov usuli",
+		"cash": "Naqd",
+		"card": "Karta",
+		"enterPromocode": "Promokodni kiriting",
+		"chosenMeals": "Tanlangan taomlar:",
+		"delivery": "Yetkazib berish:",
+		"promocode": "Promokod:",
+		"total": "Jami:",
+		"free": "Bepul",
+		"confirmOrder": "Buyurtmani tasdiqlash",
+		"enterPromoTitle": "Promokodni kiriting",
+		"promoApplied": "Promokod qoʻllandi",
+		"promoApplyError": "Promokodni qoʻllashda xatolik yuz berdi",
+		"promoOrderMinError": "Promokod uchun minimal buyurtma summasi",
+		"apply": "Qoʻllash",
+		"selectPaymentMethod": "Toʻlov usulini tanlang",
+		"addCard": "Karta qoʻshish",
+		"cardNotSupported": "Hozirda ushbu muassasa kartadan toʻlovni qabul qilmaydi",
+		"confirmCashChange": "Toʻlov usulini naqd pulga oʻzgartirmoqchimisiz?",
+		"confirmCardChange": "Toʻlov usulini kartaga oʻzgartirmoqchimisiz?",
+		"yes": "Ha!",
+		"no": "Yoʻq"
+	},
+	"order": {
+		"title": "Buyurtma #",
+		"details": "Buyurtma tafsilotlari",
+		"status": "Holati",
+		"deliveryTime": "Yetkazib berish vaqti",
+		"paymentMethod": "Toʻlov usuli",
+		"totalAmount": "Umumiy summa",
+		"unknown": "Nomaʼlum",
+		"status_created": "Yaratildi",
+		"status_pending": "Toʻlov kutilmoqda",
+		"status_accepted": "Qabul qilindi",
+		"status_ready": "Tayyorlandi",
+		"status_shipped": "Yetkazilmoqda",
+		"status_rejected": "Bekor qilindi",
+		"status_closed": "Bajarildi",
+		"method_cash": "Naqd",
+		"currency": "soʻm",
+		"time": "daqiqa",
+		"method_payme": "Payme"
+	}
 }

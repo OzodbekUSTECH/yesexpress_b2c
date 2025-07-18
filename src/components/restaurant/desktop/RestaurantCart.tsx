@@ -22,10 +22,11 @@ import { Add as Plus, Remove as Minus } from '@mui/icons-material';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '@/src/lib/store/store';
 import { incrementQuantity, decrementQuantity } from '@/src/lib/store/features/CartSlice';
-import { productType } from '@/src/types';
+import { optionsType, productType} from '@/src/types';
 import { useEffect, useState } from 'react';
 import { formatNumberWithSpaces } from '@/src/helpers/formatNumberWithSpaces';
 import Image from "next/image";
+import {useLocale, useTranslations} from "next-intl";
 
 interface Props {
     product: productType;
@@ -34,11 +35,13 @@ interface Props {
 
 const RestaurantCart = ({ product, institutionId }: Props) => {
     const dispatch = useDispatch();
+    const t = useTranslations('institution');
 
     const [dialogOpen, setDialogOpen] = useState(false);
     const [selectedOptions, setSelectedOptions] = useState<Record<number, number>>({});
     const cart = useSelector((state: RootState) => state.cart);
     const hasOptions = product.options && product.options.length > 0;
+    const locale = useLocale()
 
     const cartItem = useSelector((state: RootState) =>
         state.cart.items.find(
@@ -47,6 +50,23 @@ const RestaurantCart = ({ product, institutionId }: Props) => {
                 JSON.stringify(item.options) === JSON.stringify(Object.values(selectedOptions || {}))
         )
     );
+
+    const getLocalizedName = (product: productType) => {
+        const fallback = product.name_ru;
+        return (
+            (locale === 'en' && product.name_en) ||
+            (locale === 'uz' && product.name_uz) ||
+            fallback
+        );
+    };
+    const getLocalizedTitle = (option: optionsType) => {
+        const fallback = option.title_ru;
+        return (
+            (locale === 'en' && option.title_en) ||
+            (locale === 'uz' && option.title_uz) ||
+            fallback
+        );
+    };
 
     const quantity = cartItem?.quantity || 0;
 
@@ -145,9 +165,9 @@ const RestaurantCart = ({ product, institutionId }: Props) => {
                         </Box>
                         <Box width="100%" textAlign="left">
                             <Typography variant="h5" fontWeight="bold">
-                                {formatNumberWithSpaces(product.price_display)} sum
+                                {formatNumberWithSpaces(product.price_display)} {t('currency')}
                             </Typography>
-                            <Typography variant="body1">{product.name_ru}</Typography>
+                            <Typography variant="body1">{getLocalizedName(product)}</Typography>
                         </Box>
                     </Box>
 
@@ -159,7 +179,7 @@ const RestaurantCart = ({ product, institutionId }: Props) => {
                             fullWidth
                             sx={{ borderRadius: '16px' }}
                         >
-                            Добавить
+                            {t('addBtn')}
                         </Button>
                     ) : (
                         <Box
@@ -201,7 +221,7 @@ const RestaurantCart = ({ product, institutionId }: Props) => {
                 <DialogContent dividers>
                     {product.options?.map((option) => (
                         <FormControl key={option.id} component="fieldset" sx={{ my: 2 }}>
-                            <FormLabel>{option.title_ru}</FormLabel>
+                            <FormLabel>{getLocalizedTitle(option)}</FormLabel>
                             <RadioGroup
                                 value={selectedOptions[option.id] || ''}
                                 onChange={(e) =>
@@ -216,7 +236,7 @@ const RestaurantCart = ({ product, institutionId }: Props) => {
                                         key={item.id}
                                         value={item.id}
                                         control={<Radio />}
-                                        label={`${item.title_ru} (${formatNumberWithSpaces(item.adding_price)} sum)`}
+                                        label={`${item.title_ru} (${formatNumberWithSpaces(item.adding_price)} ${t("currency")})`}
                                     />
                                 ))}
                             </RadioGroup>
@@ -224,7 +244,7 @@ const RestaurantCart = ({ product, institutionId }: Props) => {
                     ))}
                 </DialogContent>
                 <DialogActions>
-                    <Button onClick={() => setDialogOpen(false)}>Отмена</Button>
+                    <Button onClick={() => setDialogOpen(false)}>{t('cancel')}</Button>
                     <Button
                         onClick={confirmOptionSelection}
                         variant="contained"
@@ -232,7 +252,7 @@ const RestaurantCart = ({ product, institutionId }: Props) => {
                             Object.keys(selectedOptions).length !== (product.options?.length || 0)
                         }
                     >
-                        Добавить
+                        {t('addBtn')}
                     </Button>
                 </DialogActions>
             </Dialog>

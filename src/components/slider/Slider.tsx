@@ -5,6 +5,7 @@ import "keen-slider/keen-slider.min.css";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import RestaurantItem from "../home/RestaurantItem";
 import {institutionType} from "@/src/types";
+import {useTranslations} from "next-intl";
 
 const IMG_HEIGHT = 200;
 
@@ -13,6 +14,7 @@ interface Props {
 }
 
 const Slider = ({institutions}: Props) => {
+	const t = useTranslations('home');
 	const [sliderRef, instanceRef] = useKeenSlider(
 		{
 			slideChanged() {
@@ -65,7 +67,7 @@ const Slider = ({institutions}: Props) => {
 
 	return (
 		<div className=" max-md:hidden">
-			<h2 className="home-title mb-1 ">Предложения: </h2>
+			<h2 className="home-title mb-1 ">{t('offers')} </h2>
 			<div className={'relative'}>
 				<div ref={sliderRef} className="keen-slider max-h-[350px]">
 					{institutions?.filter(i => typeof i?.rating === "number" && i.rating >= 4.7).map((institution :institutionType) => (

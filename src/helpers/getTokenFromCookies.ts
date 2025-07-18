@@ -3,10 +3,18 @@ import { cookieToken } from '@/src/types';
 
 export async function getTokenFromCookie(): Promise<cookieToken> {
 	const store = await cookies();
-	const token = store.get('access_token')?.value || null;
+	const data = store.get('details')?.value || null;
+
+	if (data != null) {
+		const value = JSON.parse(data)
+		return {
+			data: value,
+			auth: !!value.token,
+		};
+	}
 
 	return {
-		token,
-		auth: !!token,
+		data: null,
+		auth: false,
 	};
 }
