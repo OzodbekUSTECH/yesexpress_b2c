@@ -2,7 +2,7 @@ import InstitutionPageClient from "./InstitutionPageClient";
 import {categoryType, cookieToken, institutionType} from "@/src/types";
 import {getTokenFromCookie} from "@/src/helpers/getTokenFromCookies";
 
-export default async function InstitutionPagePage({
+export default async function InstitutionPage({
 													  params,
 												  }: {
 	params: Promise<{ slug: string }>;
@@ -28,6 +28,8 @@ export default async function InstitutionPagePage({
 		);
 		productsByCategory[category.id] = await productRes.json(); // ✅ single category
 	}
+
+
 
 	return (
 		<InstitutionPageClient

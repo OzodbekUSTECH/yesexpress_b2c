@@ -14,7 +14,7 @@ export const InstitutionsApi = createApi({
 			return headers;
 		},
 	}),
-	tagTypes: ['institutions', 'categories', 'delivery'],
+	tagTypes: ['institutions', 'categories', 'delivery', 'search'],
 	endpoints: (builder) => ({
 		getInstitutions: builder.query<any, Record<string, string | number>>({
 			query: (params) => ({
@@ -47,6 +47,14 @@ export const InstitutionsApi = createApi({
 			}),
 			providesTags: ['delivery'],
 		}),
+		search: builder.query<any, object>({
+			query: (params) => ({
+				url: `/search/`,
+				method: 'GET',
+				params
+			}),
+			providesTags: ['search'],
+		}),
 	}),
 });
 
@@ -54,5 +62,6 @@ export const {
 	useGetInstitutionsQuery,
 	useGetInstitutionCategoryQuery,
 	useGetInstitutionDetailQuery,
-	useGetDeliveryPriceQuery
+	useGetDeliveryPriceQuery,
+	useLazySearchQuery
 } = InstitutionsApi;

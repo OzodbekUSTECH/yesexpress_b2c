@@ -133,8 +133,9 @@ export type institutionType = {
 	description_ru: string,
 	description_en: string,
 	description_uz: string,
-	deleted_user: null
-	category_set: categoryType[]
+	deleted_user: null,
+	category_set: categoryType[],
+	product_set?: productType[]
 }
 
 export type products = {

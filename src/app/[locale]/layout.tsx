@@ -7,7 +7,6 @@ import { getMessages } from 'next-intl/server';
 import Providers from './providers';
 import Header from "@/src/components/header/desktop/Header";
 import { Toaster } from "react-hot-toast";
-import Head from "next/head";
 import Footer from "@/src/components/footer/Footer";
 
 export const metadata: Metadata = {
@@ -36,17 +35,14 @@ export default async function RootLayout({
 
 	return (
 		<html lang={locale}>
-		<Head>
-			<link rel="icon" href="/favicon.ico" />
-		</Head>
-		<body >
-		<Providers locale={locale} messages={messages}>
-			<Toaster />
-			<Header />
-			{children}
-			<Footer />
-		</Providers>
-		</body>
+			<body >
+				<Providers locale={locale} messages={messages}>
+					<Toaster />
+					<Header />
+					{children}
+					<Footer />
+				</Providers>
+			</body>
 		</html>
 	);
 }

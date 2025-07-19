@@ -9,6 +9,11 @@ interface IProps {
 
 const RestaurantItem = ({ institution }: IProps) => {
 	const isOpen = institution?.is_open;
+	const isOpenBySchedule = institution?.is_open_by_schedule;
+	const startTime = institution?.start_time?.slice(0, 5); // "HH:MM"
+
+	const isClosed =
+		!isOpen || (isOpen && isOpenBySchedule === false);
 
 	const content = (
 		<div className="flex flex-col gap-2 cursor-default">
@@ -20,10 +25,10 @@ const RestaurantItem = ({ institution }: IProps) => {
 					sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
 					className="object-cover"
 				/>
-				{/* Dark overlay */}
-				{!isOpen && (
+				{/* Dark overlay if closed */}
+				{isClosed && (
 					<div className="absolute inset-0 bg-black/60 transition-colors duration-300 text-white flex items-center justify-center">
-						<span>Заведение закрыто до {institution?.start_time.slice(0, 5)}</span>
+						<span>Заведение закрыто до {startTime}</span>
 					</div>
 				)}
 			</div>
@@ -46,12 +51,14 @@ const RestaurantItem = ({ institution }: IProps) => {
 
 	return (
 		<div className="w-full">
-			{isOpen ? (
-				<Link href={`/ru/institution/${institution.id}/`} className={'cursor-pointer'}>
+			{!isClosed ? (
+				<Link href={`/ru/institution/${institution.id}/`} className="cursor-pointer">
 					{content}
 				</Link>
 			) : (
-				<div className="pointer-events-none cursor-not-allowed">{content}</div>
+				<div className="pointer-events-none cursor-not-allowed">
+					{content}
+				</div>
 			)}
 		</div>
 	);
