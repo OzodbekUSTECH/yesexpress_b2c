@@ -7,13 +7,11 @@ import {IoIosArrowForward} from "react-icons/io";
 import Link from "next/link";
 
 interface PageProps {
-	searchParams: {
-		search?: string;
-	};
+	searchParams: Promise<{ search?: string }>;
 }
 
 export default async function Page({ searchParams }: PageProps) {
-	const search = searchParams.search ?? '';
+	const {search} = await searchParams ?? '';
 
 	const { auth, data: userData }: cookieToken = await getTokenFromCookie();
 	const endpointWithLocation = `/search/?search=${search}&lat=${userData?.address?.latitude}&long=${userData?.address?.longitude}`;
