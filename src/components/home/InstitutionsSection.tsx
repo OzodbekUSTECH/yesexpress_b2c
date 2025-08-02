@@ -21,13 +21,16 @@ const InstitutionsSection = () => {
 	)
 	const {data: instCategories} = useGetInstitutionCategoryQuery()
 
+	const filteredInstitutions = institutions?.results?.filter((institution :institutionType) => activeCategory ? institution.category.id === activeCategory : institution)
+
+	console.log(filteredInstitutions)
 	return (
 		<>
 			<FilterPanel activeCategory={activeCategory} setActiveCategory={setActiveCategory} categories={instCategories} />
 			<div className="my-10 space-y-4">
 				<h2 className="home-title">{t('restaurants')}</h2>
 				<div className="home-restaurants">
-					{institutions?.results?.map((institution: institutionType) => (
+					{filteredInstitutions?.map((institution: institutionType) => (
 						<RestaurantItem key={institution.id} institution={institution} />
 					))}
 				</div>
