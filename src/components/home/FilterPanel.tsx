@@ -18,7 +18,11 @@ export default function FilterPanel({ activeCategory, setActiveCategory, categor
 	const t = useTranslations('home');
 
 	const toggleFilter = (newCategory: number) => {
-		setActiveCategory(newCategory);
+		if (activeCategory === newCategory) {
+			setActiveCategory(0);
+		}  else {
+			setActiveCategory(newCategory);
+		}
 	};
 
 	useEffect(() => {

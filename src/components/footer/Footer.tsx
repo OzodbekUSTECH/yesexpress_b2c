@@ -56,7 +56,6 @@ const Footer = () => {
 							{t('about')}
 						</Typography>
 						<Typography>{t('agreement')}</Typography>
-						<Typography><a href={'tel:888-222-555'}>{t('contacts')}</a></Typography>
 						<Typography><a href={'tel:888-222-555'}>{t('partner')}</a></Typography>
 						<Typography><a href={'tel:888-222-555'}>{t('courier')}</a></Typography>
 					</Box>
@@ -67,8 +66,10 @@ const Footer = () => {
 						width: 'fit-content',
 					}}>
 						<Typography fontSize={20} fontWeight='600'>
-							{t('socials')}
+							{t('contacts')}
 						</Typography>
+						<Typography><a href={'tel:888-222-555'}>888-222-555</a></Typography>
+						<Typography><a href={'tel:888-222-555'}>888-222-555</a></Typography>
 						<Link target="_blank" href={'http://instagram.com/yes_express_uz/'}><Typography>Instagram</Typography></Link>
 						{/*<Typography>Facebook</Typography>*/}
 					</Box>

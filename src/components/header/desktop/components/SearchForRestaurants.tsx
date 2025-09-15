@@ -32,7 +32,7 @@ const SearchForRestaurants = () => {
 				<button
 					onClick={() => {
 						if (input) {
-							router.push(`/search?search=${input}`);
+							router.push(`/search?search=${input.toLowerCase()}`);
 						}
 					}}
 					type="submit"

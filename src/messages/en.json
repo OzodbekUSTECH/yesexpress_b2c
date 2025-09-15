@@ -2,7 +2,8 @@
 	"home": {
 		"offers": "Offers:",
 		"sorting": "Sorting",
-		"restaurants": "Restaurants"
+		"restaurants": "Restaurants",
+		"loading": "Загрузка"
 	},
 	"institution": {
 		"allRests": "All restaurants",
@@ -10,7 +11,8 @@
 		"addBtn": "Add",
 		"time": "min",
 		"currency": "UZS",
-		"cancel": "Cancel"
+		"cancel": "Cancel",
+		"choose": "Choose option"
 	},
 	"footer": {
 		"phone": "We're on your phone!",
@@ -84,6 +86,7 @@
 		"status_shipped": "Being delivered",
 		"status_rejected": "Cancelled",
 		"status_closed": "Completed",
+		"status_incident": "Инцидент",
 		"method_cash": "Cash",
 		"currency": "UZS",
 		"time": "min",

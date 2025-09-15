@@ -2,7 +2,8 @@
 	"home": {
 		"offers": "Takliflar:",
 		"sorting": "Saralash",
-		"restaurants": "Restoranlar"
+		"restaurants": "Restoranlar",
+		"loading": "Загрузка"
 	},
 	"institution": {
 		"allRests": "Barcha restoranlar",
@@ -10,7 +11,8 @@
 		"addBtn": "Qoʻshish",
 		"time": "daqiqa",
 		"currency": "soʻm",
-		"cancel": "Bekor qilish"
+		"cancel": "Bekor qilish",
+		"choose": "Variantlarni tanlang"
 	},
 	"footer": {
 		"phone": "Biz telefoningizdamiz!",
@@ -83,6 +85,7 @@
 		"status_ready": "Tayyorlandi",
 		"status_shipped": "Yetkazilmoqda",
 		"status_rejected": "Bekor qilindi",
+		"status_incident": "Инцидент",
 		"status_closed": "Bajarildi",
 		"method_cash": "Naqd",
 		"currency": "soʻm",

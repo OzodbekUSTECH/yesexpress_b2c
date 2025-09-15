@@ -73,6 +73,9 @@ export type productType = {
 	name_ru: string,
 	name_uz: string,
 	name_en: string,
+	description_ru: string,
+	description_uz: string,
+	description_en: string,
 	image:string,
 	price: number,
 	old_price: number | null,
@@ -180,7 +183,8 @@ export type bannerType = {
 	title_en: string,
 	description: string,
 	category: null,
-	file_type: string
+	file_type: string,
+	institutions: institutionType[]
 }
 
 export type story = {
@@ -189,6 +193,9 @@ export type story = {
 	image_stories_ru: string,
 	image_stories_en: string,
 	image_stories_uz: string,
+	logo_stories_ru: string,
+	logo_stories_en: string,
+	logo_stories_uz: string,
 	created_at: string,
 	url_link: string | null,
 	institution_data: {

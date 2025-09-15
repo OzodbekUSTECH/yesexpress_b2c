@@ -92,13 +92,27 @@ const AddAddressDialog = ({ open, close }: Props) => {
 			<DialogContent sx={{ display: 'flex', flexDirection: 'column', gap: 2, mt: 1 }}>
 				<Box sx={{ height: 300, width: '100%', mb: 2 }}>
 					{isClient && mapCenter ? (
-						<YMaps query={{ apikey: '98dc8251-27bd-41ea-bf87-f134de6369d1' }}>
+						<YMaps query={{
+							apikey: '98dc8251-27bd-41ea-bf87-f134de6369d1',
+							lang: 'ru_RU',
+							load: 'package.full',
+						}}>
 							<Map
 								state={{ center: mapCenter, zoom: 12 }}
 								width="100%"
 								height="100%"
 								onClick={handleMapClick}
+								modules={['multiRouter.MultiRoute']}
 							>
+								<Placemark
+									geometry={mapCenter}
+									options={{
+										iconLayout: "default#image",              // enable custom image
+										iconImageHref: "/user.png",  // path to your image
+										iconImageSize: [40, 40],                  // size of the icon [width, height]
+										iconImageOffset: [-20, -20],              // offsets so the image is centered
+									}}
+								/>
 								{coords && <Placemark geometry={coords} />}
 							</Map>
 						</YMaps>

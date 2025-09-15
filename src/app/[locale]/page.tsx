@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 export default async function Home() {
 	const {auth, data: userData}: cookieToken = await getTokenFromCookie();
 	const endpointWithLocation = `/institutions/?lat=${userData?.address?.latitude}&long=${userData?.address?.longitude}`;
-	const data = await fetch(auth ? process.env.WEB_APP_URL + endpointWithLocation : `${process.env.WEB_APP_URL}/institutions/?lat=39.6751743244909&long=66.9513492982867`, {
+	const data = await fetch(auth ? process.env.WEB_APP_URL + endpointWithLocation : `${process.env.WEB_APP_URL}/restaurants/?lat=39.6751743244909&long=66.9513492982867`, {
 		method: "GET",
 		headers: auth ? {
 			'Authorization': `Token ${userData?.token}`
@@ -51,7 +51,12 @@ export default async function Home() {
 					<StoryBar stories={stories}/>
 					<BannerSlider banners={banners.results}/>
 					<Slider institutions={institutions.results}/>
-					<InstitutionsSection/>
+					<InstitutionsSection
+						lat={userData?.address?.latitude || 39.6751743244909}
+						long={userData?.address?.longitude || 66.9513492982867}
+						token={userData?.token}
+					/>
+
 				</div>
 			</main>
 		</Suspense>

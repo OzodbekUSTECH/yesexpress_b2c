@@ -1,39 +1,68 @@
 'use client'
 
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import FilterPanel from "@/src/components/home/FilterPanel";
 import {institutionType} from "@/src/types";
 import RestaurantItem from "@/src/components/home/RestaurantItem";
-import {useGetInstitutionsQuery, useGetInstitutionCategoryQuery} from "@/src/lib/store/slices/InstitutionSlices";
-import {removeEmptyKeys} from "@/src/helpers/removeEmptyKeys";
+import {useGetInstitutionCategoryQuery} from "@/src/lib/store/slices/InstitutionSlices";
 import {useTranslations} from "next-intl";
 
-const InstitutionsSection = () => {
+const InstitutionsSection = ({ lat, long, token }: { lat: number | string, long: number | string, token?: string }) => {
 	const [activeCategory, setActiveCategory] = useState<number>(0)
-	const t = useTranslations('home');
+	const [institutions, setInstitutions] = useState<institutionType[]>([])
+	const [loading, setLoading] = useState(false)
 
-	const {data: institutions} = useGetInstitutionsQuery(
-		removeEmptyKeys({
-			lat:'39.6751743244909',
-			long:'66.9513492982867',
-			category: activeCategory,
-		})
-	)
+	const t = useTranslations('home');
 	const {data: instCategories} = useGetInstitutionCategoryQuery()
 
-	const filteredInstitutions = institutions?.results?.filter((institution :institutionType) => activeCategory ? institution.category.id === activeCategory : institution)
+	// функция загрузки заведений
+	const fetchInstitutions = async (categoryId?: number) => {
+		setLoading(true)
+		try {
+			const url = new URL(`https://api.yesexpress.uz/api/restaurants/`)
+			url.searchParams.append("lat", lat.toString())
+			url.searchParams.append("long", long.toString())
+			if (categoryId && categoryId !== 0) {
+				url.searchParams.append("category", categoryId.toString())
+			}
 
-	console.log(filteredInstitutions)
+			const res = await fetch(url.toString(), {
+				method: "GET",
+				headers: token ? { "Authorization": `Token ${token}` } : {}
+			})
+
+			const data = await res.json()
+			setInstitutions(data.results || [])
+		} catch (e) {
+			console.error("Ошибка загрузки заведений", e)
+		} finally {
+			setLoading(false)
+		}
+	}
+
+	// загружаем заведения при изменении activeCategory
+	useEffect(() => {
+		fetchInstitutions(activeCategory)
+	}, [activeCategory])
+
 	return (
 		<>
-			<FilterPanel activeCategory={activeCategory} setActiveCategory={setActiveCategory} categories={instCategories} />
+			<FilterPanel
+				activeCategory={activeCategory}
+				setActiveCategory={setActiveCategory}
+				categories={instCategories}
+			/>
 			<div className="my-10 space-y-4">
 				<h2 className="home-title">{t('restaurants')}</h2>
-				<div className="home-restaurants">
-					{filteredInstitutions?.map((institution: institutionType) => (
-						<RestaurantItem key={institution.id} institution={institution} />
-					))}
-				</div>
+				{loading ? (
+					<p>{t('loading')}</p>
+				) : (
+					<div className="home-restaurants">
+						{institutions?.map((institution: institutionType) => (
+							<RestaurantItem key={institution.id} institution={institution} />
+						))}
+					</div>
+				)}
 			</div>
 		</>
 	);

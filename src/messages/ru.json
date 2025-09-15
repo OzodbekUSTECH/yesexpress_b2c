@@ -2,7 +2,8 @@
 	"home": {
 		"offers": "Предложения:",
 		"sorting": "Сортировка",
-		"restaurants": "Рестораны"
+		"restaurants": "Рестораны",
+		"loading": "Загрузка"
 	},
 	"institution": {
 		"allRests": "Все рестораны",
@@ -10,7 +11,8 @@
 		"addBtn": "Добавить",
 		"time": "мин",
 		"currency": "сум",
-		"cancel": "Отмена"
+		"cancel": "Отмена",
+		"choose": "Выберите опции"
 	},
 	"footer": {
 		"phone": "Мы в вашем телефоне!",
@@ -84,6 +86,7 @@
 		"status_shipped": "Доставляется",
 		"status_rejected": "Отменено",
 		"status_closed": "Выполнено",
+		"status_incident": "Инцидент",
 		"method_cash": "Наличные",
 		"currency": "сум",
 		"time": "мин",

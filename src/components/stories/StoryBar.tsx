@@ -24,12 +24,18 @@ const StoriesBar = ({ stories }: StoriesBarProps) => {
 		if (locale === 'uz') return story.image_stories_uz;
 		return story.image_stories_en;
 	};
+	const getLogoByLocale = (story: story) => {
+		if (locale === 'ru') return story.logo_stories_ru;
+		if (locale === 'uz') return story.logo_stories_uz;
+		return story.logo_stories_en;
+	};
 
 	const mappedStories = stories.map((story) => ({
 		type: story.file_type === 'image' ? 'image' : 'video',
 		url: getImageByLocale(story),
 		duration: 5000,
 	}));
+
 
 	return (
 		<>
@@ -48,7 +54,7 @@ const StoriesBar = ({ stories }: StoriesBarProps) => {
 							style={{ borderColor: '#53B14D' }}
 						>
 							<Image
-								src={getImageByLocale(story)}
+								src={getLogoByLocale(story)}
 								alt={story.title}
 								fill
 								style={{borderRadius:"100%", objectFit:'cover', width:'100%', height:'100%'}}

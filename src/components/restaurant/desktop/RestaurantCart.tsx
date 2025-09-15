@@ -15,7 +15,7 @@ import {
     FormLabel,
     RadioGroup,
     FormControlLabel,
-    Radio,
+    Radio, Avatar,
 } from '@mui/material';
 import { Add as Plus, Remove as Minus } from '@mui/icons-material';
 
@@ -38,6 +38,7 @@ const RestaurantCart = ({ product, institutionId }: Props) => {
     const t = useTranslations('institution');
 
     const [dialogOpen, setDialogOpen] = useState(false);
+    const [dialogViewOpen, setDialogViewOpen] = useState(false);
     const [selectedOptions, setSelectedOptions] = useState<Record<number, number>>({});
     const cart = useSelector((state: RootState) => state.cart);
     const hasOptions = product.options && product.options.length > 0;
@@ -59,11 +60,19 @@ const RestaurantCart = ({ product, institutionId }: Props) => {
             fallback
         );
     };
-    const getLocalizedTitle = (option: optionsType) => {
+    const getLocalizedTitle = (option: optionsType | any) => {
         const fallback = option.title_ru;
         return (
             (locale === 'en' && option.title_en) ||
             (locale === 'uz' && option.title_uz) ||
+            fallback
+        );
+    };
+    const getLocalizedDescription = (product: productType) => {
+        const fallback = product.description_ru;
+        return (
+            (locale === 'en' && product.description_en) ||
+            (locale === 'uz' && product.description_uz) ||
             fallback
         );
     };
@@ -150,6 +159,7 @@ const RestaurantCart = ({ product, institutionId }: Props) => {
         }
     }, [cartItem, product.options]);
 
+
     return (
         <>
             <Card sx={{ borderRadius: '24px', pb:0  }}>
@@ -161,6 +171,7 @@ const RestaurantCart = ({ product, institutionId }: Props) => {
                                 alt={product.name_ru}
                                 fill
                                 style={{ borderRadius: '16px', objectFit: 'cover' }}
+                                onClick={() => setDialogViewOpen(true)}
                             />
                         </Box>
                         <Box width="100%" textAlign="left">
@@ -217,7 +228,7 @@ const RestaurantCart = ({ product, institutionId }: Props) => {
 
             {/* Dialog for Options */}
             <Dialog open={dialogOpen} onClose={() => setDialogOpen(false)} fullWidth>
-                <DialogTitle>Выберите опции</DialogTitle>
+                <DialogTitle>{t('choose')}</DialogTitle>
                 <DialogContent dividers>
                     {product.options?.map((option) => (
                         <FormControl key={option.id} component="fieldset" sx={{ my: 2 }}>
@@ -236,7 +247,7 @@ const RestaurantCart = ({ product, institutionId }: Props) => {
                                         key={item.id}
                                         value={item.id}
                                         control={<Radio />}
-                                        label={`${item.title_ru} (${formatNumberWithSpaces(item.adding_price)} ${t("currency")})`}
+                                        label={`${getLocalizedTitle(item)} (${formatNumberWithSpaces(item.adding_price)} ${t("currency")})`}
                                     />
                                 ))}
                             </RadioGroup>
@@ -255,6 +266,80 @@ const RestaurantCart = ({ product, institutionId }: Props) => {
                         {t('addBtn')}
                     </Button>
                 </DialogActions>
+            </Dialog>
+            <Dialog open={dialogViewOpen} onClose={() => setDialogViewOpen(false)}>
+                <DialogContent sx={{
+                    display: 'flex',
+                    gap:1,
+                }}>
+                    <div className="w-[40%] shrink-0">
+                        <Avatar
+                            sx={{width:'100%', height:'100%'}}
+                            variant={'rounded'}
+                            src={product.image}
+                            alt="product-cart-img"
+                        />
+                    </div>
+                    <Box sx={{
+                        display: 'flex',
+                        flexDirection: 'column',
+                        justifyContent: 'space-between',
+                    }}>
+                        <Box>
+                            <Typography fontWeight={'600'} fontSize={22}>{getLocalizedName(product)}</Typography>
+                            <Typography  fontWeight={'500'} fontSize={18}>
+                                {formatNumberWithSpaces(product.price_display)} {t('currency')}
+                            </Typography>
+                        </Box>
+                           <Box>
+                               <Typography>
+                                   {getLocalizedDescription(product)}
+                               </Typography>
+                               {quantity === 0 ? (
+                                   <Button
+                                       variant="outlined"
+                                       startIcon={<Plus />}
+                                       onClick={handleAdd}
+                                       fullWidth
+                                       sx={{ borderRadius: '16px' }}
+                                   >
+                                       {t('addBtn')}
+                                   </Button>
+                               ) : (
+                                   <Box
+                                       sx={{
+                                           width: '100%',
+                                           display: 'flex',
+                                           alignItems: 'center',
+                                           justifyContent: 'center',
+                                           gap: 2,
+                                           border: '1px solid #19AF51',
+                                           borderRadius: '16px',
+                                       }}
+                                   >
+                                       <IconButton
+                                           color="primary"
+                                           onClick={() =>
+                                               dispatch(
+                                                   decrementQuantity({
+                                                       id: product.id,
+                                                       options: Object.values(selectedOptions || {}),
+                                                   })
+                                               )
+                                           }
+                                       >
+                                           <Minus />
+                                       </IconButton>
+                                       <Typography fontWeight="bold">{quantity}</Typography>
+                                       <IconButton color="primary" onClick={handleAdd}>
+                                           <Plus />
+                                       </IconButton>
+                                   </Box>
+                               )}
+
+                           </Box>
+                    </Box>
+                </DialogContent>
             </Dialog>
         </>
     );
