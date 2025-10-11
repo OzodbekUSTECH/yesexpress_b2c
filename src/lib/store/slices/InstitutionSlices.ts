@@ -5,7 +5,7 @@ import {getTokenFromLocalStorage} from "@/src/helpers/getTokenFromLocalStorage";
 export const InstitutionsApi = createApi({
 	reducerPath: 'institutionsApi',
 	baseQuery: fetchBaseQuery({
-		baseUrl: 'https://api.yesexpress.uz/api/',
+		baseUrl: `${process.env.NEXT_PUBLIC_API_BASE_URL}/`,
 		prepareHeaders: (headers) => {
 			const token = getTokenFromLocalStorage() // Dynamically fetch token
 			if (token) {

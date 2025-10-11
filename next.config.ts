@@ -11,7 +11,7 @@ const nextConfig: NextConfig = {
 			},
 			{
 				protocol: 'https',
-				hostname: 'api.yesexpress.uz',
+				hostname: process.env.NEXT_PUBLIC_API_BASE_URL as string,
 			},
 		],
 	},

@@ -19,7 +19,7 @@ const InstitutionsSection = ({ lat, long, token }: { lat: number | string, long:
 	const fetchInstitutions = async (categoryId?: number) => {
 		setLoading(true)
 		try {
-			const url = new URL(`https://api.yesexpress.uz/api/restaurants/`)
+			const url = new URL(`${process.env.NEXT_PUBLIC_API_BASE_URL}/restaurants/`)
 			url.searchParams.append("lat", lat.toString())
 			url.searchParams.append("long", long.toString())
 			if (categoryId && categoryId !== 0) {

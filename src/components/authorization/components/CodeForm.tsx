@@ -41,7 +41,7 @@ export default function CodeForm({ phone_number, clearPhone }: { phone_number: s
 				sms_code: Number(data.code),
 			}).unwrap();
 
-			const userJSON = await fetch('https://api.yesexpress.uz/api/addresses/', {
+			const userJSON = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/addresses/`, {
 				method: 'GET',
 				headers: {
 					'Content-Type': 'application/json',

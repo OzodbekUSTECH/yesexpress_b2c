@@ -30,7 +30,7 @@ const Order = () => {
 		const fetchOrder = async () => {
 			try {
 
-				const res = await fetch(`https://api.yesexpress.uz/api/orders/${slug}/`, {
+				const res = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/orders/${slug}/`, {
 					headers: token ? { Authorization: `Token ${token}` } : {},
 				});
 				const data = await res.json();
@@ -149,7 +149,7 @@ const Order = () => {
 
 							>
 								<Avatar
-									src={`https://api.yesexpress.uz/${item.image}` || ''}
+									src={`${process.env.NEXT_PUBLIC_API_BASE_URL}/${item.image}` || ''}
 									variant="rounded"
 									sx={{ width: {xs: 56, lg: 96}, height: {xs: 56, lg: 96}, mr: {xs: 1, lg: 2}, borderRadius:'16px' }}
 								/>

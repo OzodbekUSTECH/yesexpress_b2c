@@ -130,7 +130,7 @@ const Cart = () => {
 			promocode: promoInput
 		}
 
-		const res = await fetch('https://api.yesexpress.uz/api/orders/', {
+		const res = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/orders/`, {
 			method: "POST",
 			headers: {
 				'Authorization': `Token ${token}`,
