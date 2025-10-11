@@ -10,5 +10,5 @@ services:
       - "3000:3000"
     environment:
       - NODE_ENV=production
-      - WEB_APP_URL=https://api.yesexpress.uz/api
+      - WEB_APP_URL=http://89.39.94.187/api
     restart: unless-stopped
